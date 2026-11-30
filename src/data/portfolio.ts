@@ -18,6 +18,10 @@ export interface ProjectItem {
   mechanics?: Array<{
     heading: string;
     points: string[];
+    image?: {
+      src: string;
+      alt: string;
+    };
   }>;
   link?: {
     label: string;
@@ -557,8 +561,97 @@ export const PROJECTS: ProjectItem[] = [
       'Narrative-driven ecological adventure game following Ricky, a young ichthyologist stranded on a mysterious island with a robotic pigeon guide, uncovering the perilous Red Tide crisis.',
     contributions: [
       'Authored the Game Design Document (GDD), ecological narrative arc, and level layouts.',
-      'Designed encounter pacing, environmental storytelling, and mission progression.',
+      'Designed tactile controller-driven fishing, wildlife study/cure AI, and camera infection-scanning systems.',
+      'Architected the Robot Pigeon daily task & supply-crate economy, Shrine weather manipulation, and weekly Red Tide calendar.',
       'Led sprint planning and Agile project management across the team.',
+    ],
+    mechanics: [
+      {
+        heading: '01 · Fishing Mechanic & Controller Loop',
+        points: [
+          'Cast & Zone Selection: Choose a fishing spot inside a rod-tiered casting arc (Level 1 smaller arc, Level 2 wider arc, etc.) and move freely within the zone.',
+          'Bite Feedback: Fish gather around the lure with visual state transitions from red to green indicating when a fish latches onto the line.',
+          'Dual-Input Reeling: Align the drifting red circle to the center using the Left Stick until it turns green, then hold Right Trigger (RT) while keeping the dot centered to pull the rope.',
+          'Checkpointed Tension Bar: Progress fills upward with lock-in checkpoints—if tension slips halfway, the bar stops at the nearest checkpoint rather than resetting completely.',
+        ],
+        image: {
+          src: './images/red-tide/fishing-mechanic.jpg',
+          alt: 'Red Tide Fishing Mechanic controller input and checkpointed tension bar diagram',
+        },
+      },
+      {
+        heading: '02 · Catching Fishes Matrix (3 Rods · 6 Baits · 3 Habitats)',
+        points: [
+          'Equipment & Economy: Features 3 Fishing Rods (Original Rod, Advanced Rod, Gold Rod) and 6 color-coded Baits (Red, Green, Blue, Black, Orange, Purple) that can be bought or discovered in the world.',
+          'River Habitat: Rainbow Trout (Gold Rod, Orange Bait, faster movement, subtle jumps & waves) and Golden Dorado (Original Rod, Purple Bait, slow movement).',
+          'Ocean Habitat: Blue Throat Trigger (Advanced Rod, Blue Bait, 5ft, splashes), Harlequin Tusk (Original Rod, Red Bait, 3ft, ripples), Palometa (Original Rod, Green Bait, 3ft), and Golden Trevally (Gold Rod, Black Bait, 8ft, bubbles).',
+          'Pond Habitat: Humpback Chub (Advanced Rod, Green Bait, 3ft) and Jack Fish (Advanced Rod, Purple Bait, 5ft), with water-disturbance feedback if the player steps into the water.',
+        ],
+        image: {
+          src: './images/red-tide/fishing-flowchart.jpg',
+          alt: 'Red Tide Catching Fishes mind-map across River, Ocean, and Pond habitats',
+        },
+      },
+      {
+        heading: '03 · Studying Animals & Cure AI System',
+        points: [
+          'Ferocious vs. Sensitive AI: Wildlife falls into Ferocious (Tasmanian Tiger, Komodo Dragon) and Sensitive (Ring-tailed Lemur, Galápagos Sea Lion) temperaments with distinct alert, flee, and chase behaviors.',
+          'Stealth & Observation: Sensitive animals react to noise—players must use stealth and silent tracking to observe infection patterns without triggering an alert.',
+          'Branching Cure Delivery: Ferocious creatures chase on alert (requiring hiding spots or evasion) and must be tranquilized or calmed with herbal agents thrown into their habitat before administering the cure; Sensitive creatures can be cured by lacing their food source before they arrive.',
+          'Eco-Conscious Storytelling: Every encounter rewards non-lethal interaction, disease tracking, and adaptive AI behavior.',
+        ],
+        image: {
+          src: './images/red-tide/studying-animals-flowchart.jpg',
+          alt: 'Red Tide Studying Animals branching AI and cure flowchart',
+        },
+      },
+      {
+        heading: '04 · Camera & Infection Scanning Mechanic',
+        points: [
+          'Zoom & Target: Open the field camera, zoom in on infected wildlife, and move the reticle over visible infection sites (antlers, ears, muzzle, flank).',
+          'Timed QTE Capture: When the reticle locks green onto an infection, press the displayed PlayStation button combination (Circle, Cross, Triangle, Square) before the timer bar depletes to photograph and log the sample.',
+          'Multi-Part Diagnosis: Repeat across all infected body parts to complete the field study before administering a tailored cure.',
+        ],
+        image: {
+          src: './images/red-tide/camera-infection-scan.jpg',
+          alt: 'Red Tide Camera zoom and PlayStation button-combo infection scanning flow',
+        },
+      },
+      {
+        heading: '05 · Robot Pigeon Companion & Economy',
+        points: [
+          'Daily Task Loop: Every morning the Robot Pigeon arrives with a Task Letter (e.g., Find fish in Pond, Use green bait, Inject cure on ferocious animal).',
+          'Credits & Rewards: Submitting the completed task form sends the Pigeon away; it returns the next morning with earned credits.',
+          'Supply Crate Delivery: Players can spend credits by placing an order with the Pigeon (Lighter, Smoke Mask, etc.), which arrives as an openable supply crate on the following day.',
+        ],
+        image: {
+          src: './images/red-tide/robot-pigeon.jpg',
+          alt: 'Red Tide Robot Pigeon daily task and supply crate delivery loop',
+        },
+      },
+      {
+        heading: '06 · Dynamic Weather & Shrine Manipulation',
+        points: [
+          'Natural vs. Manipulative Weather: While the island follows a natural calendar of Sunny and Rainy days, players can override nature at Shrines using Item A and Item B offerings.',
+          'Targeted Weather Control: Shrine offerings let players summon Rainfall across a chosen map region or target specific circular zones with Hailstones—creating strategic depth for exploration, wildlife behavior, and rare catches.',
+        ],
+        image: {
+          src: './images/red-tide/weather-system.jpg',
+          alt: 'Red Tide Dynamic Weather and Shrine offering manipulation flowchart',
+        },
+      },
+      {
+        heading: '07 · Weekly Calendar & Red Tide Schedule',
+        points: [
+          '4 Time-of-Day Slots: Tracks Morning, Noon, Night, and Midnight across a 7-day cycle for both South Beach and North Beach.',
+          'Red Tide Events: Marked by Red Stars, the Red Tide hits the beaches twice per week (Day 5 and Day 6), transforming coastal conditions.',
+          'Nocturnal & Weather-Gated Tasks: Certain tasks require catching fish that only appear past midnight while raining—requiring players to read the calendar and set their alarm accordingly.',
+        ],
+        image: {
+          src: './images/red-tide/calendar-schedule.jpg',
+          alt: 'Red Tide weekly weather and Red Tide schedule across South and North Beach',
+        },
+      },
     ],
     link: {
       label: 'Project Showcase',

@@ -235,23 +235,39 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
 
         {project.mechanics && project.mechanics.length > 0 && (
           <div className="mt-6 space-y-4">
-            <h4 className="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+            <h4 className="font-mono text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
               Detailed Mechanics &amp; Systems Breakdown
             </h4>
-            <div className="grid gap-3">
+            <div className="grid gap-4">
               {project.mechanics.map((section) => (
                 <div
                   key={section.heading}
-                  className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-white/10 dark:bg-[#16161B]"
+                  className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-4 sm:p-5 dark:border-white/[0.08] dark:bg-[#16161B]"
                 >
-                  <h5 className="text-xs font-semibold tracking-wide text-amber-800 uppercase dark:text-[#F6CF3B]">
+                  <h5 className="font-display text-sm font-semibold tracking-tight text-zinc-950 dark:text-white">
                     {section.heading}
                   </h5>
-                  <ul className="mt-2 space-y-1.5">
+                  {section.image && (
+                    <a
+                      href={section.image.src}
+                      target="_blank"
+                      rel="noreferrer"
+                      title="Open full-size diagram"
+                      className="mt-3 block overflow-hidden rounded-lg border border-zinc-200/80 bg-white transition hover:border-blue-500/60 dark:border-white/10 dark:bg-zinc-950"
+                    >
+                      <img
+                        src={section.image.src}
+                        alt={section.image.alt}
+                        loading="lazy"
+                        className="h-auto w-full object-contain"
+                      />
+                    </a>
+                  )}
+                  <ul className="mt-3 space-y-1.5">
                     {section.points.map((pt) => (
                       <li
                         key={pt}
-                        className="flex items-start gap-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300"
+                        className="flex items-start gap-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300"
                       >
                         <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${theme.dot}`} />
                         <span>{pt}</span>
