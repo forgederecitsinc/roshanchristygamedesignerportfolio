@@ -243,3 +243,32 @@ export function ScrollScrub3D({
     </div>
   );
 }
+
+interface DiagonalParallaxProps {
+  children: ReactNode;
+  direction?: 'left' | 'right';
+  className?: string;
+}
+
+/**
+ * Q'in Saba-inspired diagonal multi-axis scroll glide.
+ */
+export function DiagonalParallax({
+  children,
+  direction = 'left',
+  className = '',
+}: DiagonalParallaxProps) {
+  const dir = direction === 'left' ? -1 : 1;
+  return (
+    <ScrollParallax
+      offsetY={22}
+      offsetX={dir * 16}
+      scaleFrom={0.97}
+      tiltDeg={2}
+      yawDeg={dir * 2.5}
+      className={className}
+    >
+      {children}
+    </ScrollParallax>
+  );
+}

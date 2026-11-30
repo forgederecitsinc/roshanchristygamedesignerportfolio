@@ -273,10 +273,11 @@ export function Resn3DShowcase() {
   }, []);
 
   return (
-    <div className="relative h-56 w-full overflow-hidden rounded-xl border border-zinc-200/80 bg-gradient-to-br from-zinc-50 via-white to-zinc-100/80 dark:border-white/[0.08] dark:from-[#141418] dark:via-[#0F0F12] dark:to-[#09090B] sm:h-64">
+    <div className="relative h-72 w-full sm:h-96">
       <canvas ref={canvasRef} className="h-full w-full" aria-hidden="true" />
-      <div className="pointer-events-none absolute right-3 bottom-3 rounded-full border border-zinc-200/90 bg-white/85 px-2.5 py-0.5 font-mono text-[10px] font-medium tracking-widest text-zinc-600 uppercase backdrop-blur-sm dark:border-white/10 dark:bg-zinc-900/80 dark:text-zinc-400">
-        SYS.3D · Interactive
+      <div className="pointer-events-none absolute right-2 bottom-2 flex items-center gap-2 font-mono text-[10px] tracking-widest text-zinc-400 uppercase dark:text-zinc-500">
+        <span className="h-1.5 w-1.5 rounded-full bg-blue-500/80" />
+        <span>Interactive 3D · Drag / Scroll</span>
       </div>
     </div>
   );
