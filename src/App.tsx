@@ -45,7 +45,6 @@ import { ProjectModal } from './components/ProjectModal';
 import { Reveal } from './components/Reveal';
 import { DiagonalParallax, ScrollParallax, ScrollProgressBar, ScrollScrub3D } from './components/ScrollMotion';
 import { DualSenseScrollPointer } from './components/DualSenseScrollPointer';
-import { DualSensePlayground } from './components/DualSensePlayground';
 import { HeroNavMeshCanvas } from './components/HeroNavMeshCanvas';
 import { Resn3DShowcase } from './components/Resn3DShowcase';
 import { ParticleFieldCanvas } from './components/ParticleFieldCanvas';
@@ -934,13 +933,6 @@ export default function App() {
             </div>
           </Reveal>
         </section>
-
-        {/* Interactive DualSense Haptics & Audio Lab */}
-        <div id="dualsense" className="scroll-mt-20">
-          <ScrollScrub3D portalWipe>
-            <DualSensePlayground />
-          </ScrollScrub3D>
-        </div>
 
         {/* YouTube Devlogs & Gameplay Videos Section */}
         <section id="videos" className="scroll-mt-24 border-t border-zinc-200/80 py-20 dark:border-white/[0.08]">
