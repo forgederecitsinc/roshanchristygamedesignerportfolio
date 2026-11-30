@@ -676,7 +676,35 @@ export const PROJECTS: ProjectItem[] = [
       'Carnivalesque fortune-telling puzzle game where players manipulate tarot/destiny cards and mechanical arcade contraptions to reveal fortunes and bypass locked challenges.',
     contributions: [
       'Designed card-manipulation puzzle mechanics and progression locks.',
+      'Architected a stealth-collection puzzle level map with enemy patrol routes, hiding spots, hidden pits, and 4-key candy progression.',
       'Rapidly prototyped and playtested level flow within a 48-hour jam window.',
+    ],
+    mechanics: [
+      {
+        heading: '01 · Puzzle Level Layout & Stealth Patrol Flow',
+        points: [
+          'Core Objective: Navigate from the bottom-left start point along the winding path to unlock the 4-slot Goal Gate (20) at the top-right.',
+          '4-Candy Progression Lock: Collect all 4 distinct candy types (Candy 1–4) distributed across guarded patrol pockets to unlock the exit.',
+          'Patrols & Sightlines: Red enemy triangles follow curved, overlapping patrol routes across the left, center, and upper-right zones.',
+          'Environmental Cover & Hazards: Use brown log hiding spots, pink barrels, and green bushes/trees to break line-of-sight, while avoiding dark cross-hatched hidden pits and collecting yellow star health regeneration pickups.',
+        ],
+        image: {
+          src: './images/fair-fortunes/level-map.jpg',
+          alt: 'Fair Fortunes hand-drawn puzzle level layout showing start path, enemy patrol routes, hiding spots, pits, and candy collectibles',
+        },
+      },
+      {
+        heading: '02 · Level Design Legend & Symbol Key',
+        points: [
+          'Enemies & Hazards: Red triangle = Enemy patrol; Dark cross-hatched circle = Hidden pits.',
+          'Stealth & Recovery: Brown cylinder = Hiding spot; Pink shape = Barrel to hide; Green cloud = Bushes and trees; Yellow star = Health regeneration.',
+          'Collectible Keys: Four distinct blue square variants represent Candy 1, Candy 2, Candy 3, and Candy 4 required to unlock the final gate.',
+        ],
+        image: {
+          src: './images/fair-fortunes/level-legend.jpg',
+          alt: 'Fair Fortunes level design symbol legend for enemies, hiding spots, barrels, bushes, hidden pits, health regeneration, and Candy 1-4',
+        },
+      },
     ],
     badgeImage: './images/gbc-badge.png',
     images: [
