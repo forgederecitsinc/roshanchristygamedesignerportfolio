@@ -36,7 +36,7 @@ export function ScrollProgressBar() {
       className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-transparent"
     >
       <div
-        className="h-full origin-left bg-gradient-to-r from-[#0070D1] via-[#00B4FF] to-[#4F46E5] transition-transform duration-75 ease-out"
+        className="h-full origin-left bg-gradient-to-r from-zinc-900 via-blue-600 to-cyan-500 transition-transform duration-75 ease-out dark:from-white dark:via-blue-400 dark:to-cyan-300"
         style={{ transform: `scaleX(${progress})` }}
       />
     </div>

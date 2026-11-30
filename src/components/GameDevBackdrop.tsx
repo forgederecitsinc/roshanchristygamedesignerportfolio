@@ -1,158 +1,36 @@
 import { useEffect, useRef } from 'react';
-import {
-  Code2,
-  Compass,
-  Cpu,
-  Dices,
-  Gamepad2,
-  GitBranch,
-  Puzzle,
-  Sparkles,
-  Terminal,
-} from 'lucide-react';
-
-interface FloatingToken {
-  id: string;
-  top: string;
-  left: string;
-  depth: number;
-  rotate: number;
-  colorClass: string;
-  sizeClass: string;
-  Icon: typeof Gamepad2;
-}
-
-const TOKENS: FloatingToken[] = [
-  {
-    id: 'pad-1',
-    top: '12%',
-    left: '7%',
-    depth: 26,
-    rotate: -12,
-    colorClass: 'text-violet-400/40 dark:text-violet-400/25',
-    sizeClass: 'h-9 w-9',
-    Icon: Gamepad2,
-  },
-  {
-    id: 'code-1',
-    top: '18%',
-    left: '86%',
-    depth: 34,
-    rotate: 10,
-    colorClass: 'text-sky-400/40 dark:text-sky-400/25',
-    sizeClass: 'h-8 w-8',
-    Icon: Code2,
-  },
-  {
-    id: 'puzzle-1',
-    top: '36%',
-    left: '14%',
-    depth: 18,
-    rotate: 18,
-    colorClass: 'text-rose-400/35 dark:text-rose-400/25',
-    sizeClass: 'h-8 w-8',
-    Icon: Puzzle,
-  },
-  {
-    id: 'branch-1',
-    top: '32%',
-    left: '90%',
-    depth: 28,
-    rotate: -8,
-    colorClass: 'text-emerald-500/35 dark:text-emerald-400/25',
-    sizeClass: 'h-9 w-9',
-    Icon: GitBranch,
-  },
-  {
-    id: 'dice-1',
-    top: '56%',
-    left: '5%',
-    depth: 32,
-    rotate: 14,
-    colorClass: 'text-amber-500/35 dark:text-amber-300/25',
-    sizeClass: 'h-8 w-8',
-    Icon: Dices,
-  },
-  {
-    id: 'terminal-1',
-    top: '58%',
-    left: '84%',
-    depth: 22,
-    rotate: -14,
-    colorClass: 'text-teal-500/35 dark:text-teal-300/25',
-    sizeClass: 'h-8 w-8',
-    Icon: Terminal,
-  },
-  {
-    id: 'compass-1',
-    top: '76%',
-    left: '12%',
-    depth: 24,
-    rotate: 8,
-    colorClass: 'text-sky-500/35 dark:text-sky-300/20',
-    sizeClass: 'h-9 w-9',
-    Icon: Compass,
-  },
-  {
-    id: 'cpu-1',
-    top: '78%',
-    left: '88%',
-    depth: 30,
-    rotate: -10,
-    colorClass: 'text-violet-500/35 dark:text-violet-300/25',
-    sizeClass: 'h-8 w-8',
-    Icon: Cpu,
-  },
-  {
-    id: 'spark-1',
-    top: '22%',
-    left: '48%',
-    depth: 16,
-    rotate: 6,
-    colorClass: 'text-amber-400/40 dark:text-amber-300/20',
-    sizeClass: 'h-7 w-7',
-    Icon: Sparkles,
-  },
-];
 
 /**
- * Cursor-reactive game-design & game-dev background pattern with blueprint grid,
- * soft spotlight, and multi-depth parallax icons.
+ * Minimal architectural backdrop:
+ * - Subtle coordinate dot matrix
+ * - Smooth cursor-reactive ambient radial spotlight
+ * - Scroll-scrubbed 3D spatial wireframe horizon floor
  */
 export function GameDevBackdrop() {
-  const layerRef = useRef<HTMLDivElement>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
   const gridCanvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
+    let targetX = window.innerWidth * 0.5;
+    let targetY = window.innerHeight * 0.35;
+    let curX = targetX;
+    let curY = targetY;
     let rafId = 0;
 
     const onPointerMove = (e: PointerEvent) => {
-      targetX = (e.clientX / window.innerWidth - 0.5) * 2;
-      targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+      targetX = e.clientX;
+      targetY = e.clientY;
     };
 
     const tick = () => {
-      currentX += (targetX - currentX) * 0.08;
-      currentY += (targetY - currentY) * 0.08;
-      const scrollRatio = window.scrollY / Math.max(1, window.innerHeight);
+      curX += (targetX - curX) * 0.08;
+      curY += (targetY - curY) * 0.08;
 
-      if (layerRef.current) {
-        const items = layerRef.current.querySelectorAll<HTMLElement>('[data-depth]');
-        items.forEach((el) => {
-          const depth = Number(el.dataset.depth || 20);
-          const rot = Number(el.dataset.rotate || 0);
-          const tx = currentX * depth;
-          const ty = currentY * depth - scrollRatio * depth * 1.4;
-          const scrollRot = rot + scrollRatio * (depth > 25 ? 8 : -6);
-          el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${scrollRot.toFixed(2)}deg)`;
-        });
+      if (spotlightRef.current) {
+        spotlightRef.current.style.transform = `translate3d(${(curX - 320).toFixed(1)}px, ${(curY - 320).toFixed(1)}px, 0)`;
       }
 
       rafId = requestAnimationFrame(tick);
@@ -188,7 +66,7 @@ export function GameDevBackdrop() {
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = window.innerWidth;
-      h = Math.round(window.innerHeight * 0.42);
+      h = Math.round(window.innerHeight * 0.38);
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -208,18 +86,20 @@ export function GameDevBackdrop() {
 
       ctx.clearRect(0, 0, w, h);
 
-      const horizonY = 12;
-      const vanishX = w * 0.5 + curMouseX * 90;
-      const numRays = 18;
-      const spread = w * 1.45;
+      const isDark = document.documentElement.classList.contains('dark');
+      const rgb = isDark ? '148, 163, 184' : '113, 113, 122';
 
-      // Perspective longitudinal rays
+      const horizonY = 12;
+      const vanishX = w * 0.5 + curMouseX * 80;
+      const numRays = 16;
+      const spread = w * 1.4;
+
       for (let i = -numRays; i <= numRays; i++) {
         const bottomX = vanishX + (i / numRays) * spread;
         const grad = ctx.createLinearGradient(vanishX, horizonY, bottomX, h);
-        grad.addColorStop(0, 'rgba(0, 112, 209, 0)');
-        grad.addColorStop(0.35, 'rgba(0, 112, 209, 0.07)');
-        grad.addColorStop(1, 'rgba(0, 112, 209, 0.14)');
+        grad.addColorStop(0, `rgba(${rgb}, 0)`);
+        grad.addColorStop(0.4, `rgba(${rgb}, 0.04)`);
+        grad.addColorStop(1, `rgba(${rgb}, 0.09)`);
         ctx.strokeStyle = grad;
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -228,14 +108,13 @@ export function GameDevBackdrop() {
         ctx.stroke();
       }
 
-      // Scroll-scrubbed horizontal depth rings advancing toward viewer
-      const rows = 10;
-      const phase = ((curScroll * 0.0028) % 1 + 1) % 1;
+      const rows = 9;
+      const phase = ((curScroll * 0.0025) % 1 + 1) % 1;
       for (let r = 0; r < rows; r++) {
         const t = (r + phase) / rows;
         const depthY = horizonY + t * t * (h - horizonY);
-        const alpha = Math.min(0.16, t * 0.16);
-        ctx.strokeStyle = `rgba(0, 112, 209, ${alpha.toFixed(3)})`;
+        const alpha = Math.min(0.1, t * 0.1);
+        ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(0, depthY);
@@ -262,35 +141,26 @@ export function GameDevBackdrop() {
 
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-      {/* Subtle level-design dot grid */}
+      {/* Subtle architectural coordinate dot matrix */}
       <div
-        className="absolute inset-0 opacity-20"
+        className="absolute inset-0 opacity-[0.22] dark:opacity-[0.14]"
         style={{
           backgroundImage:
-            'radial-gradient(circle, rgba(148, 163, 184, 0.45) 1px, transparent 1px)',
-          backgroundSize: '28px 28px',
+            'radial-gradient(circle, rgba(113, 113, 122, 0.4) 1px, transparent 1px)',
+          backgroundSize: '32px 32px',
         }}
       />
 
-      {/* Cursor-reactive game-design & game-dev icon layer */}
-      <div ref={layerRef} className="absolute inset-0">
-        {TOKENS.map(({ id, top, left, depth, rotate, colorClass, sizeClass, Icon }) => (
-          <div
-            key={id}
-            data-depth={depth}
-            data-rotate={rotate}
-            style={{ top, left, transform: `rotate(${rotate}deg)` }}
-            className={`absolute will-change-transform ${colorClass}`}
-          >
-            <Icon className={sizeClass} strokeWidth={1.5} />
-          </div>
-        ))}
-      </div>
+      {/* Smooth cursor-reactive ambient spotlight */}
+      <div
+        ref={spotlightRef}
+        className="hidden h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.06)_0%,transparent_65%)] blur-2xl will-change-transform md:block dark:bg-[radial-gradient(circle,rgba(59,130,246,0.08)_0%,transparent_65%)]"
+      />
 
       {/* Scroll-scrubbed 3D spatial wireframe floor */}
       <canvas
         ref={gridCanvasRef}
-        className="absolute inset-x-0 bottom-0 hidden h-[42vh] w-full md:block"
+        className="absolute inset-x-0 bottom-0 hidden h-[38vh] w-full md:block"
       />
     </div>
   );

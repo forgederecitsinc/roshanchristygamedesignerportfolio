@@ -162,8 +162,21 @@ export function Resn3DShowcase() {
         ctx.stroke();
       };
 
-      drawOrbitRing(1.42, 1.42, ax * 0.6 + 1.0, ay * 0.5, 'rgba(0, 112, 209, 0.36)');
-      drawOrbitRing(1.62, 1.62, -ax * 0.4 + 0.5, ay * 0.8 + 0.7, 'rgba(0, 180, 255, 0.30)');
+      const isDark = document.documentElement.classList.contains('dark');
+      drawOrbitRing(
+        1.42,
+        1.42,
+        ax * 0.6 + 1.0,
+        ay * 0.5,
+        isDark ? 'rgba(161, 161, 170, 0.25)' : 'rgba(113, 113, 122, 0.25)'
+      );
+      drawOrbitRing(
+        1.64,
+        1.64,
+        -ax * 0.4 + 0.5,
+        ay * 0.8 + 0.7,
+        isDark ? 'rgba(96, 165, 250, 0.35)' : 'rgba(37, 99, 235, 0.28)'
+      );
 
       // Transform vertices
       const transformed = RAW_VERTS.map((v) => rotatePoint(v, ax, ay, az));
@@ -214,14 +227,18 @@ export function Resn3DShowcase() {
         ctx.lineTo(p2.x, p2.y);
         ctx.closePath();
 
-        // PlayStation Cobalt -> DualSense Cyan facet shading
-        const hue = 205 + ((face.idx * 4) % 28);
-        const lightness = Math.round(36 + face.light * 44);
-        ctx.fillStyle = `hsla(${hue}, 82%, ${lightness}%, 0.90)`;
+        // Minimal crystalline glass facet shading
+        const lightness = isDark
+          ? Math.round(14 + face.light * 28)
+          : Math.round(78 + face.light * 18);
+        const sat = isDark ? 18 : 22;
+        ctx.fillStyle = `hsla(220, ${sat}%, ${lightness}%, ${isDark ? 0.78 : 0.82})`;
         ctx.fill();
 
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
-        ctx.lineWidth = 0.85;
+        ctx.strokeStyle = isDark
+          ? 'rgba(255, 255, 255, 0.22)'
+          : 'rgba(24, 24, 27, 0.16)';
+        ctx.lineWidth = 0.8;
         ctx.stroke();
       }
 
@@ -230,8 +247,8 @@ export function Resn3DShowcase() {
         if (transformed[i].z < 0) continue;
         const p = projected[i];
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.arc(p.x, p.y, 1.9, 0, Math.PI * 2);
+        ctx.fillStyle = isDark ? 'rgba(96, 165, 250, 0.95)' : 'rgba(37, 99, 235, 0.85)';
         ctx.fill();
       }
 
@@ -256,10 +273,10 @@ export function Resn3DShowcase() {
   }, []);
 
   return (
-    <div className="relative h-56 w-full overflow-hidden rounded-lg border border-[#D4D4D2] bg-gradient-to-br from-[#F7F7F5] via-[#ECEBE9] to-[#E2E1DF] dark:border-white/10 dark:from-[#17171D] dark:via-[#121216] dark:to-[#0C0C10] sm:h-64">
+    <div className="relative h-56 w-full overflow-hidden rounded-xl border border-zinc-200/80 bg-gradient-to-br from-zinc-50 via-white to-zinc-100/80 dark:border-white/[0.08] dark:from-[#141418] dark:via-[#0F0F12] dark:to-[#09090B] sm:h-64">
       <canvas ref={canvasRef} className="h-full w-full" aria-hidden="true" />
-      <div className="pointer-events-none absolute right-3 bottom-2.5 rounded-sm border border-[#D4D4D2] bg-[#F7F7F5]/95 px-2.5 py-0.5 font-mono text-[10px] font-medium tracking-widest text-[#0F0F0F] uppercase dark:border-white/15 dark:bg-[#121216]/90 dark:text-slate-200">
-        3D Specimen · Scroll &amp; Move
+      <div className="pointer-events-none absolute right-3 bottom-3 rounded-full border border-zinc-200/90 bg-white/85 px-2.5 py-0.5 font-mono text-[10px] font-medium tracking-widest text-zinc-600 uppercase backdrop-blur-sm dark:border-white/10 dark:bg-zinc-900/80 dark:text-zinc-400">
+        SYS.3D · Interactive
       </div>
     </div>
   );

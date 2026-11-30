@@ -294,15 +294,15 @@ export default function App() {
   }, [focusedIndex, visibleProjects]);
 
   return (
-    <div className={`relative min-h-screen overflow-x-clip text-slate-900 dark:text-slate-100 ${crtMode ? 'brightness-95 contrast-110 saturate-125' : ''}`}>
-      <div className="film-grain pointer-events-none fixed inset-0 z-50 opacity-[0.025]" aria-hidden="true" />
+    <div className={`relative min-h-screen overflow-x-clip text-zinc-950 dark:text-zinc-50 ${crtMode ? 'brightness-95 contrast-110 saturate-125' : ''}`}>
+      <div className="film-grain pointer-events-none fixed inset-0 z-50 opacity-[0.018]" aria-hidden="true" />
       {crtMode && <div className="crt-scanlines pointer-events-none fixed inset-0 z-50" aria-hidden="true" />}
       <ScrollProgressBar />
       <DualSenseScrollPointer />
       <GameDevBackdrop />
 
       {/* Top Navigation */}
-      <header className="sticky top-0 z-40 border-b border-slate-300/80 bg-[#EAE6DC]/95 backdrop-blur-md dark:border-white/10 dark:bg-[#080808]/95">
+      <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-[#FAFAFA]/85 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#09090B]/85">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
           <a
             href="#/"
@@ -310,30 +310,30 @@ export default function App() {
               e.preventDefault();
               navigateTo('home');
             }}
-            className="flex items-center gap-3"
+            className="group flex items-center gap-3"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-md border border-amber-300 bg-amber-50 text-amber-700 dark:border-[#F6CF3B]/40 dark:bg-[#121216] dark:text-[#F6CF3B]">
-              <Gamepad2 className="h-4.5 w-4.5" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-900 transition group-hover:border-zinc-400 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100 dark:group-hover:border-white/25">
+              <Gamepad2 className="h-4 w-4" />
             </div>
             <div>
-              <span className="block font-serif text-lg font-bold tracking-wide text-amber-800 dark:text-[#F6CF3B]">
+              <span className="block font-display text-base font-semibold tracking-tight text-zinc-950 dark:text-white">
                 {PROFILE.name}
               </span>
-              <span className="block font-mono text-[10px] font-medium tracking-wider text-orange-700 uppercase dark:text-[#FF8A3D]">
+              <span className="block font-mono text-[10px] font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
                 Ludonode Studios · Toronto
               </span>
             </div>
           </a>
 
-          <nav className="hidden items-center gap-4 md:flex">
-            <div className={`flex items-center gap-4 ${recruiterTour ? 'pointer-events-none opacity-45' : ''}`}>
+          <nav className="hidden items-center gap-5 md:flex">
+            <div className={`flex items-center gap-5 ${recruiterTour ? 'pointer-events-none opacity-45' : ''}`}>
               <button
                 type="button"
                 onClick={() => navigateTo('professional')}
-                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                   route === 'professional'
-                    ? 'bg-slate-900 text-white dark:bg-[#F6CF3B] dark:text-slate-950'
-                    : 'text-slate-700 hover:bg-slate-200/70 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white'
+                    ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
+                    : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
                 }`}
               >
                 Professional
@@ -341,20 +341,20 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => navigateTo('school')}
-                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                   route === 'school'
-                    ? 'bg-slate-900 text-white dark:bg-[#F6CF3B] dark:text-slate-950'
-                    : 'text-slate-700 hover:bg-slate-200/70 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white'
+                    ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
+                    : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
                 }`}
               >
-                School Projects
+                School
               </button>
               {route === 'home' ? (
                 NAV_LINKS.map((item) => (
                   <a
                     key={item.href}
                     href={item.href}
-                    className="text-sm font-medium text-slate-700 transition hover:text-amber-700 dark:text-slate-300 dark:hover:text-[#F6CF3B]"
+                    className="text-xs font-medium text-zinc-600 transition hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
                   >
                     {item.label}
                   </a>
@@ -363,36 +363,36 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => navigateTo('home')}
-                  className="text-sm font-medium text-slate-700 transition hover:text-amber-700 dark:text-slate-300 dark:hover:text-[#F6CF3B]"
+                  className="text-xs font-medium text-zinc-600 transition hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
                 >
-                  Main Page
+                  Overview
                 </button>
               )}
             </div>
+            <div className="h-4 w-px bg-zinc-200 dark:bg-white/10" aria-hidden="true" />
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
               title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-amber-500 hover:text-amber-700 dark:border-white/15 dark:bg-[#121216] dark:text-slate-200 dark:hover:border-[#F6CF3B] dark:hover:text-[#F6CF3B]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition hover:border-zinc-400 hover:text-zinc-950 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-white/25 dark:hover:text-white"
             >
-              {isDark ? <Sun className="h-3.5 w-3.5 text-[#F6CF3B]" /> : <Moon className="h-3.5 w-3.5 text-slate-700" />}
-              <span>{isDark ? 'Light' : 'Dark'}</span>
+              {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
             <button
               type="button"
               onClick={toggleTour}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`rounded-full px-3 py-1.5 font-mono text-[11px] font-medium transition ${
                 recruiterTour
-                  ? 'bg-[#EC1D7B] text-white shadow-sm'
-                  : 'border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-[#EC1D7B]/50 dark:bg-[#EC1D7B]/15 dark:text-[#F472B6] dark:hover:bg-[#EC1D7B]/25'
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400 hover:text-zinc-950 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-white/25 dark:hover:text-white'
               }`}
             >
-              {recruiterTour ? `Stop Tour (${secondsLeft}s)` : '30s Tour'}
+              {recruiterTour ? `Stop (${secondsLeft}s)` : '30s Tour'}
             </button>
             <a
               href={`mailto:${PROFILE.emails[0].address}`}
-              className={`inline-flex items-center gap-1.5 rounded-full bg-[#F37336] px-4 py-2 text-xs font-semibold text-white transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#e26124] active:scale-[0.97] dark:text-slate-950 dark:hover:bg-[#FF8A3D] ${
+              className={`inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-1.5 text-xs font-medium text-white transition duration-200 hover:bg-zinc-800 active:scale-[0.97] dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 ${
                 recruiterTour ? 'pointer-events-none opacity-45' : ''
               }`}
             >
@@ -406,42 +406,42 @@ export default function App() {
               type="button"
               onClick={toggleTheme}
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="rounded-xl border border-slate-200 bg-white p-2 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="rounded-lg border border-zinc-200 bg-white p-2 text-zinc-700 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-200"
             >
-              {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="Toggle menu"
-              className="rounded-xl border border-slate-200 bg-white p-2 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="rounded-lg border border-zinc-200 bg-white p-2 text-zinc-700 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-200"
             >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
 
         {mobileMenuOpen && (
-          <div className="border-t border-slate-300/80 bg-[#EAE6DC] px-4 py-4 dark:border-white/10 dark:bg-[#0F0F12] md:hidden">
-            <div className="flex flex-col gap-2">
+          <div className="border-t border-zinc-200/80 bg-[#FAFAFA] px-4 py-4 dark:border-white/[0.08] dark:bg-[#09090B] md:hidden">
+            <div className="flex flex-col gap-1.5">
               <button
                 type="button"
                 onClick={() => navigateTo('home')}
-                className="rounded-lg px-2 py-1.5 text-left text-sm font-medium text-slate-800 hover:bg-slate-200/70 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="rounded-lg px-3 py-2 text-left text-sm font-medium text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-white/5"
               >
-                Main Page
+                Overview
               </button>
               <button
                 type="button"
                 onClick={() => navigateTo('professional')}
-                className="rounded-lg px-2 py-1.5 text-left text-sm font-medium text-slate-800 hover:bg-slate-200/70 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="rounded-lg px-3 py-2 text-left text-sm font-medium text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-white/5"
               >
                 Professional
               </button>
               <button
                 type="button"
                 onClick={() => navigateTo('school')}
-                className="rounded-lg px-2 py-1.5 text-left text-sm font-medium text-slate-800 hover:bg-slate-200/70 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="rounded-lg px-3 py-2 text-left text-sm font-medium text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-white/5"
               >
                 School Projects
               </button>
@@ -451,27 +451,27 @@ export default function App() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="rounded-lg px-2 py-2 text-sm font-medium text-slate-800 hover:bg-slate-200/70 dark:text-slate-200 dark:hover:bg-slate-800"
+                    className="rounded-lg px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-white/5"
                   >
                     {item.label}
                   </a>
                 ))}
-              <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-slate-300/60 pt-3 dark:border-white/10">
+              <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-zinc-200/80 pt-3 dark:border-white/[0.08]">
                 <button
                   type="button"
                   onClick={toggleTour}
-                  className={`flex-1 rounded-full px-3.5 py-2 text-xs font-semibold transition ${
+                  className={`flex-1 rounded-full px-3.5 py-2 font-mono text-xs font-medium transition ${
                     recruiterTour
-                      ? 'bg-[#EC1D7B] text-white shadow-sm'
-                      : 'border border-rose-300 bg-rose-50 text-rose-700 dark:border-[#EC1D7B]/50 dark:bg-[#EC1D7B]/15 dark:text-[#F472B6]'
+                      ? 'bg-blue-600 text-white'
+                      : 'border border-zinc-200 bg-white text-zinc-800 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-200'
                   }`}
                 >
-                  {recruiterTour ? `Stop Tour (${secondsLeft}s)` : '30s Tour'}
+                  {recruiterTour ? `Stop (${secondsLeft}s)` : '30s Tour'}
                 </button>
                 <a
                   href={`mailto:${PROFILE.emails[0].address}`}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#F37336] px-4 py-2 text-xs font-semibold text-white dark:text-slate-950"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2 text-xs font-medium text-white dark:bg-white dark:text-zinc-950"
                 >
                   Get in Touch
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -492,69 +492,73 @@ export default function App() {
           className={`mx-auto max-w-6xl px-4 sm:px-6 ${recruiterTour ? 'pointer-events-none select-none' : ''}`}
         >
         {/* Hero Section */}
-        <section className="relative overflow-hidden py-14 sm:py-20">
+        <section className="relative overflow-hidden py-16 sm:py-24">
           <HeroNavMeshCanvas />
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="animate-fade-up lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-sm border border-amber-300 bg-amber-50 px-3 py-1 font-mono text-[11px] font-medium tracking-wider text-slate-800 uppercase dark:border-[#F6CF3B]/30 dark:bg-[#121216] dark:text-slate-300">
-                <MapPin className="h-3.5 w-3.5 text-amber-700 dark:text-[#F6CF3B]" />
-                “founder of LUDONODE STUDIOS” · {PROFILE.location}
+              <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/80 px-3.5 py-1 font-mono text-[11px] font-medium tracking-wide text-zinc-600 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-600 dark:bg-blue-400" />
+                <MapPin className="h-3 w-3 text-zinc-400" />
+                <span>Founder of Ludonode Studios · {PROFILE.location}</span>
               </div>
 
-              <h1 className="mt-5 font-serif text-4xl leading-[1.04] font-bold tracking-tight text-amber-800 uppercase dark:text-[#F6CF3B] sm:text-6xl lg:text-[4.5rem]">
+              <h1 className="mt-6 font-display text-5xl leading-[0.98] font-semibold tracking-tight text-zinc-950 dark:text-white sm:text-6xl lg:text-[4.5rem]">
                 {PROFILE.name}
               </h1>
-              <p className="mt-2.5 text-sm font-semibold tracking-wide text-slate-700 dark:text-slate-300 sm:text-base">
+              <p className="mt-3 text-base font-medium text-zinc-600 dark:text-zinc-300 sm:text-lg">
                 {PROFILE.title}
               </p>
 
-              {/* Signature Discipline Banner Strip */}
-              <div className="mt-5 space-y-2 border-y border-slate-200 py-4 dark:border-white/15">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-mono text-sm font-bold tracking-[0.25em] text-orange-700 uppercase dark:text-[#FF8A3D]">
-                    WRITER
+              {/* Minimal Architectural Discipline Index */}
+              <div className="mt-7 divide-y divide-zinc-200/80 border-y border-zinc-200/80 dark:divide-white/[0.08] dark:border-white/[0.08]">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5">
+                  <span className="font-mono text-xs font-semibold tracking-widest text-zinc-950 uppercase dark:text-white">
+                    <span className="mr-2.5 text-zinc-400 dark:text-zinc-500">01</span>
+                    Writer
                   </span>
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-slate-600 uppercase dark:text-slate-300">
-                    NARRATIVE DESIGNER | WORLDBUILDING | DIALOGUES
-                  </span>
-                </div>
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-mono text-sm font-bold tracking-[0.25em] text-rose-700 uppercase dark:text-[#EC1D7B]">
-                    GAME DESIGNER
-                  </span>
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-slate-600 uppercase dark:text-slate-300">
-                    MECHANICS | ECONOMY | SYSTEMS DESIGN
+                  <span className="font-mono text-[11px] tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                    Narrative Designer · Worldbuilding · Dialogues
                   </span>
                 </div>
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-mono text-sm font-bold tracking-[0.25em] text-emerald-700 uppercase dark:text-[#2EF2A8]">
-                    PUZZLE DESIGNER
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5">
+                  <span className="font-mono text-xs font-semibold tracking-widest text-zinc-950 uppercase dark:text-white">
+                    <span className="mr-2.5 text-zinc-400 dark:text-zinc-500">02</span>
+                    Game Designer
                   </span>
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-slate-600 uppercase dark:text-slate-300">
-                    BOARD PUZZLES | RUBE GOLDBERG | STRUCTURAL ENGINEERING
+                  <span className="font-mono text-[11px] tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                    Mechanics · Economy · Systems Design
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 py-2.5">
+                  <span className="font-mono text-xs font-semibold tracking-widest text-zinc-950 uppercase dark:text-white">
+                    <span className="mr-2.5 text-zinc-400 dark:text-zinc-500">03</span>
+                    Puzzle Designer
+                  </span>
+                  <span className="font-mono text-[11px] tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                    Board Puzzles · Rube Goldberg · Structural
                   </span>
                 </div>
               </div>
 
-              <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-700 dark:text-slate-300 sm:text-base">
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
                 {PROFILE.subheadline}
               </p>
 
-              <blockquote className="mt-6 rounded-lg border border-slate-200 bg-white/90 px-5 py-4 font-serif text-base italic text-slate-800 shadow-2xs dark:border-white/10 dark:bg-[#121216] dark:text-slate-200 dark:shadow-none">
+              <blockquote className="mt-6 border-l-2 border-zinc-300 pl-4 text-sm leading-relaxed italic text-zinc-700 dark:border-white/20 dark:text-zinc-300 sm:text-base">
                 “{PROFILE.tagline}”
               </blockquote>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-2 rounded-md bg-[#F37336] px-6 py-3 text-sm font-semibold text-white transition duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-[#e26124] active:scale-[0.97] dark:text-slate-950 dark:hover:bg-[#FF8A3D]"
+                  className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-6 py-3 text-sm font-medium text-white transition duration-200 hover:-translate-y-0.5 hover:bg-zinc-800 active:scale-[0.97] dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
                 >
                   Explore Projects
-                  <Gamepad2 className="h-4 w-4" />
+                  <ArrowUpRight className="h-4 w-4" />
                 </a>
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-amber-500 hover:text-amber-700 active:scale-[0.97] dark:border-white/30 dark:bg-white/10 dark:text-white dark:hover:border-[#F6CF3B] dark:hover:bg-white/15 dark:hover:text-[#F6CF3B]"
+                  className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-6 py-3 text-sm font-medium text-zinc-900 transition duration-200 hover:-translate-y-0.5 hover:border-zinc-400 active:scale-[0.97] dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:border-white/30 dark:hover:bg-white/[0.08]"
                 >
                   Contact &amp; Socials
                 </a>
@@ -567,7 +571,7 @@ export default function App() {
                     href={social.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-sm border border-slate-200 bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-slate-700 transition hover:-translate-y-0.5 hover:border-amber-500 hover:text-amber-700 dark:border-white/15 dark:bg-[#121216] dark:text-slate-300 dark:hover:border-[#F6CF3B] dark:hover:text-[#F6CF3B]"
+                    className="inline-flex items-center gap-1 rounded-full border border-zinc-200/90 bg-white/80 px-3 py-1 font-mono text-[11px] font-medium text-zinc-600 transition hover:-translate-y-0.5 hover:border-zinc-400 hover:text-zinc-950 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-400 dark:hover:border-white/25 dark:hover:text-white"
                   >
                     {social.name}
                     <ArrowUpRight className="h-3 w-3" />
@@ -577,64 +581,64 @@ export default function App() {
             </div>
 
             <div className="animate-fade-up lg:col-span-5" style={{ animationDelay: '120ms' }}>
-              <ScrollParallax offsetY={-24} scaleFrom={0.97} tiltDeg={3}>
-                <div className="space-y-3 overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition duration-300 dark:border-white/10 dark:bg-[#121216] dark:shadow-none">
-                <Resn3DShowcase />
-                <div className="grid grid-cols-3 gap-2.5">
-                  <div className="flex min-h-[76px] flex-col items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-3 text-center transition hover:-translate-y-0.5 hover:border-rose-400 dark:border-white/10 dark:bg-[#18181D] dark:hover:border-[#EC1D7B]/50">
-                    <Gamepad2 className="mx-auto h-6 w-6 text-rose-600 dark:text-[#EC1D7B]" />
-                    <p className="mt-1.5 font-mono text-[10px] font-medium tracking-tight text-slate-800 dark:text-slate-200">
-                      Shipped Mobile Titles
-                    </p>
-                  </div>
-                  <div className="flex min-h-[76px] flex-col items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-3 text-center transition hover:-translate-y-0.5 hover:border-emerald-400 dark:border-white/10 dark:bg-[#18181D] dark:hover:border-[#2EF2A8]/50">
-                    <GraduationCap className="mx-auto h-6 w-6 text-emerald-600 dark:text-[#2EF2A8]" />
-                    <p className="mt-1.5 font-mono text-[10px] font-medium tracking-tight text-slate-800 dark:text-slate-200">
-                      GBC Game Design
-                    </p>
-                  </div>
-                  <div className="flex min-h-[76px] flex-col items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-3 text-center transition hover:-translate-y-0.5 hover:border-orange-400 dark:border-white/10 dark:bg-[#18181D] dark:hover:border-[#FF8A3D]/50">
-                    <Sparkles className="mx-auto h-6 w-6 text-orange-600 dark:text-[#FF8A3D]" />
-                    <p className="mt-1.5 font-mono text-[10px] font-medium tracking-tight text-slate-800 dark:text-slate-200">
-                      Ludonode Studios
-                    </p>
+              <ScrollParallax offsetY={-20} scaleFrom={0.98} tiltDeg={2.5}>
+                <div className="space-y-3 overflow-hidden rounded-2xl border border-zinc-200/90 bg-white/90 p-3.5 shadow-sm backdrop-blur-sm dark:border-white/[0.08] dark:bg-[#111114]/90 dark:shadow-none">
+                  <Resn3DShowcase />
+                  <div className="grid grid-cols-3 gap-2.5">
+                    <div className="flex min-h-[72px] flex-col items-center justify-center rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-2.5 text-center transition hover:border-zinc-300 dark:border-white/[0.06] dark:bg-white/[0.02] dark:hover:border-white/15">
+                      <Gamepad2 className="mx-auto h-4 w-4 text-zinc-700 dark:text-zinc-300" />
+                      <p className="mt-1.5 font-mono text-[10px] font-medium tracking-tight text-zinc-600 dark:text-zinc-400">
+                        Shipped Mobile
+                      </p>
+                    </div>
+                    <div className="flex min-h-[72px] flex-col items-center justify-center rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-2.5 text-center transition hover:border-zinc-300 dark:border-white/[0.06] dark:bg-white/[0.02] dark:hover:border-white/15">
+                      <GraduationCap className="mx-auto h-4 w-4 text-zinc-700 dark:text-zinc-300" />
+                      <p className="mt-1.5 font-mono text-[10px] font-medium tracking-tight text-zinc-600 dark:text-zinc-400">
+                        GBC Game Design
+                      </p>
+                    </div>
+                    <div className="flex min-h-[72px] flex-col items-center justify-center rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-2.5 text-center transition hover:border-zinc-300 dark:border-white/[0.06] dark:bg-white/[0.02] dark:hover:border-white/15">
+                      <Sparkles className="mx-auto h-4 w-4 text-zinc-700 dark:text-zinc-300" />
+                      <p className="mt-1.5 font-mono text-[10px] font-medium tracking-tight text-zinc-600 dark:text-zinc-400">
+                        Ludonode Studios
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
               </ScrollParallax>
             </div>
           </div>
         </section>
 
         {/* Projects Section */}
-        <section id="projects" className="scroll-mt-20 border-t border-slate-200 py-14 dark:border-white/10 sm:py-16">
+        <section id="projects" className="scroll-mt-20 border-t border-zinc-200/80 py-16 dark:border-white/[0.08] sm:py-20">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-rose-700 uppercase dark:text-[#EC1D7B]">
-                <Layers className="h-3.5 w-3.5" />
-                Selected Works
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                <Layers className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                01 // Selected Works
               </span>
-              <h2 className="mt-2 font-serif text-3xl font-semibold text-slate-900 dark:text-[#F6CF3B] sm:text-4xl">
+              <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white sm:text-4xl">
                 Games, Levels &amp; Narrative Worlds
               </h2>
-              <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300 sm:text-base">
+              <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
                 Commercial mobile escape rooms, George Brown College game jams and capstones,
                 original puzzle prototypes, and lore bibles. Click any card for full details.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 onClick={toggleTour}
-                className={`inline-flex items-center gap-1.5 rounded-md px-4 py-2 font-mono text-[11px] font-semibold tracking-tight transition ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium transition ${
                   recruiterTour
-                    ? 'bg-[#EC1D7B] text-white shadow-sm'
-                    : 'border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-[#EC1D7B]/50 dark:bg-[#EC1D7B]/15 dark:text-[#F472B6] dark:hover:bg-[#EC1D7B]/25'
+                    ? 'bg-blue-600 text-white shadow-sm'
+                    : 'border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:border-white/25'
                 }`}
               >
-                <Sparkles className="h-3.5 w-3.5" />
-                {recruiterTour ? `Stop Tour (${secondsLeft}s)` : '30s Recruiter Tour'}
+                <Sparkles className="h-3 w-3" />
+                {recruiterTour ? `Stop (${secondsLeft}s)` : '30s Tour'}
               </button>
               {PROJECT_FILTERS.map((filter) => {
                 const isActive = !recruiterTour && activeFilter === filter;
@@ -651,13 +655,13 @@ export default function App() {
                       setRecruiterTour(false);
                       setActiveFilter(filter);
                     }}
-                    className={`rounded-md px-4 py-2 font-mono text-[11px] font-semibold tracking-tight transition duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.96] ${
+                    className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium transition duration-200 active:scale-[0.97] ${
                       isActive
-                        ? 'bg-slate-900 text-white dark:bg-[#F6CF3B] dark:text-slate-950'
-                        : 'border border-slate-200 bg-white text-slate-700 hover:border-amber-500 hover:text-slate-950 dark:border-white/15 dark:bg-[#121216] dark:text-slate-300 dark:hover:border-[#F6CF3B]/60 dark:hover:text-white'
+                        ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
+                        : 'border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400 hover:text-zinc-950 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-400 dark:hover:border-white/25 dark:hover:text-white'
                     }`}
                   >
-                    {filter} <span className="ml-1 opacity-70">({count})</span>
+                    {filter} <span className="ml-0.5 opacity-60">({count})</span>
                   </button>
                 );
               })}
@@ -666,9 +670,9 @@ export default function App() {
 
           {/* Tech Stack & System Dependency Matrix */}
           {!recruiterTour && (
-            <div className="mt-4 flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 font-mono text-[10px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-                Tech Matrix:
+            <div className="mt-5 flex flex-wrap items-center gap-1.5">
+              <span className="mr-1.5 font-mono text-[10px] font-medium tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
+                Stack:
               </span>
               {TECH_TAGS.map((tag) => {
                 const active = activeTech === tag;
@@ -682,8 +686,8 @@ export default function App() {
                     }}
                     className={`rounded-full px-3 py-1 font-mono text-[10px] font-medium transition ${
                       active
-                        ? 'bg-emerald-600 text-white font-semibold dark:bg-[#2EF2A8] dark:text-slate-950'
-                        : 'border border-slate-200 bg-white text-slate-700 hover:border-emerald-500 hover:text-slate-950 dark:border-white/15 dark:bg-[#121216] dark:text-slate-300 dark:hover:border-[#2EF2A8]/60 dark:hover:text-white'
+                        ? 'bg-blue-600 text-white dark:bg-blue-500 dark:text-white'
+                        : 'border border-zinc-200/80 bg-white/70 text-zinc-600 hover:border-zinc-400 hover:text-zinc-950 dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-zinc-400 dark:hover:border-white/20 dark:hover:text-white'
                     }`}
                   >
                     {tag}
@@ -694,101 +698,106 @@ export default function App() {
           )}
 
           {recruiterTour && (
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-rose-300 bg-rose-50/80 p-4 text-xs text-slate-800 dark:border-[#EC1D7B]/40 dark:bg-[#16161B] dark:text-slate-200">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-blue-200 bg-blue-50/70 p-4 text-xs text-zinc-800 dark:border-blue-500/30 dark:bg-blue-950/20 dark:text-zinc-200">
               <div>
-                <p className="font-mono text-[11px] font-bold tracking-wider text-rose-700 uppercase dark:text-[#EC1D7B]">
+                <p className="font-mono text-[11px] font-semibold tracking-wider text-blue-700 uppercase dark:text-blue-400">
                   30-Second Recruiter Highlights · Flagship 3
                 </p>
-                <p className="mt-1 text-slate-700 dark:text-slate-300">
+                <p className="mt-1 text-zinc-600 dark:text-zinc-300">
                   Core Stack: <strong>UE 5.8 (C++ / StateTree)</strong> · <strong>Unity 6 (C# / URP / Netcode)</strong> · <strong>170K+ Shipped Mobile Downloads</strong>.
                 </p>
               </div>
               <a
                 href="#resume"
-                className="rounded-full bg-[#F37336] px-4 py-1.5 font-semibold text-white hover:bg-[#e26124] dark:text-slate-950 dark:hover:bg-[#FF8A3D]"
+                className="rounded-full bg-zinc-950 px-4 py-1.5 font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
               >
                 Jump to Experience &amp; Resume
               </a>
             </div>
           )}
 
-          <ScrollParallax offsetY={30} scaleFrom={0.94} tiltDeg={4.5}>
+          <ScrollParallax offsetY={24} scaleFrom={0.96} tiltDeg={3}>
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {visibleProjects.map((project, idx) => {
-              const theme = PASTEL_THEME[project.theme];
-              const origin = idx % 3 === 0 ? 'left' : idx % 3 === 2 ? 'right' : 'center';
-              return (
-                <ScrollScrub3D key={project.id} origin={origin} className="h-full">
-                  <Card3DTilt className="h-full">
-                  <article
-                    ref={(el) => {
-                      if (el) cardRefs.current.set(project.id, el);
-                      else cardRefs.current.delete(project.id);
-                    }}
-                    onClick={() => setSelectedProject(project)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setSelectedProject(project);
-                      }
-                    }}
-                    tabIndex={0}
-                    role="button"
-                    className={`group flex h-full cursor-pointer flex-col justify-between rounded-xl border ${theme.border} ${theme.surface} p-6 transition focus:outline-none focus:ring-2 focus:ring-[#1A1715] ${
-                      focusedIndex === idx ? 'ring-2 ring-[#0070D1] shadow-lg' : ''
-                    }`}
-                  >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold ${theme.badge}`}
+                const theme = PASTEL_THEME[project.theme];
+                const origin = idx % 3 === 0 ? 'left' : idx % 3 === 2 ? 'right' : 'center';
+                return (
+                  <ScrollScrub3D key={project.id} origin={origin} className="h-full">
+                    <Card3DTilt className="h-full">
+                      <article
+                        ref={(el) => {
+                          if (el) cardRefs.current.set(project.id, el);
+                          else cardRefs.current.delete(project.id);
+                        }}
+                        onClick={() => setSelectedProject(project)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setSelectedProject(project);
+                          }
+                        }}
+                        tabIndex={0}
+                        role="button"
+                        className={`group flex h-full cursor-pointer flex-col justify-between rounded-2xl border ${theme.border} ${theme.surface} p-6 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-600 ${
+                          focusedIndex === idx ? 'ring-2 ring-blue-600 shadow-lg' : ''
+                        }`}
                       >
-                        <span className={`h-1.5 w-1.5 rounded-full ${theme.dot}`} />
-                        {project.category}
-                      </span>
-                    </div>
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span
+                              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${theme.badge}`}
+                            >
+                              <span className={`h-1.5 w-1.5 rounded-full ${theme.dot}`} />
+                              {project.category}
+                            </span>
+                            <span className="font-mono text-[10px] text-zinc-400 dark:text-zinc-500">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
+                          </div>
 
-                    <h3 className="mt-4 font-serif text-xl font-semibold text-slate-900 group-hover:text-amber-700 dark:text-slate-100 dark:group-hover:text-[#F6CF3B]">
-                      {project.title}
-                    </h3>
-                    <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">{project.context}</p>
-                    <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                      {project.overview}
-                    </p>
-                  </div>
+                          <h3 className="mt-4 font-display text-xl font-semibold tracking-tight text-zinc-950 transition-colors group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400">
+                            {project.title}
+                          </h3>
+                          <p className="mt-1 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                            {project.context}
+                          </p>
+                          <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                            {project.overview}
+                          </p>
+                        </div>
 
-                  <div className="mt-5 border-t border-slate-200/80 pt-4 dark:border-slate-800/60">
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.roles.map((role) => (
-                        <span
-                          key={role}
-                          className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-800 ring-1 ring-slate-200/80 dark:bg-[#16161B] dark:text-slate-300 dark:ring-slate-700"
-                        >
-                          {role}
-                        </span>
-                      ))}
-                    </div>
-                    <span
-                      className={`mt-3 inline-flex items-center gap-1 text-xs font-semibold ${theme.accentText}`}
-                    >
-                      View case details
-                      <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </div>
-                  </article>
-                  </Card3DTilt>
-                </ScrollScrub3D>
-              );
-            })}
+                        <div className="mt-6 border-t border-zinc-100 pt-4 dark:border-white/[0.06]">
+                          <div className="flex flex-wrap gap-1.5">
+                            {project.roles.map((role) => (
+                              <span
+                                key={role}
+                                className="rounded-md border border-zinc-200/70 bg-zinc-50 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-700 dark:border-white/[0.06] dark:bg-white/[0.03] dark:text-zinc-300"
+                              >
+                                {role}
+                              </span>
+                            ))}
+                          </div>
+                          <span
+                            className={`mt-3.5 inline-flex items-center gap-1 text-xs font-medium ${theme.accentText}`}
+                          >
+                            View case details
+                            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </span>
+                        </div>
+                      </article>
+                    </Card3DTilt>
+                  </ScrollScrub3D>
+                );
+              })}
             </div>
           </ScrollParallax>
 
           {activeFilter === 'All' && filteredProjects.length > 6 && (
-            <div className="mt-7 flex justify-center">
+            <div className="mt-8 flex justify-center">
               <button
                 type="button"
                 onClick={() => setShowAllProjects((prev) => !prev)}
-                className="rounded-full border border-slate-300 bg-white px-6 py-2.5 text-xs font-semibold text-slate-800 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="rounded-full border border-zinc-200 bg-white px-6 py-2.5 font-mono text-xs font-medium text-zinc-800 transition hover:border-zinc-400 hover:bg-zinc-50 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-200 dark:hover:border-white/25 dark:hover:bg-white/[0.08]"
               >
                 {showAllProjects
                   ? 'Show featured (6)'
@@ -798,16 +807,16 @@ export default function App() {
           )}
 
           {/* Additional GBC Works Strip */}
-          <Reveal className="mt-8">
-            <div className="rounded-2xl border border-sky-200/80 bg-sky-50/75 p-6 dark:border-sky-800/60 dark:bg-sky-950/35">
+          <Reveal className="mt-10">
+            <div className="rounded-2xl border border-zinc-200/90 bg-white/80 p-6 dark:border-white/[0.08] dark:bg-[#111114]/80">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <GraduationCap className="h-5 w-5 text-sky-700 dark:text-sky-300" />
-                  <h3 className="font-serif text-lg font-semibold text-slate-900 dark:text-slate-100">
+                  <GraduationCap className="h-4 w-4 text-zinc-700 dark:text-zinc-300" />
+                  <h3 className="font-display text-base font-semibold text-zinc-950 dark:text-white">
                     Additional George Brown College Projects
                   </h3>
                 </div>
-                <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
+                <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
                   Screenwriting, Cartography &amp; Programming
                 </span>
               </div>
@@ -815,12 +824,14 @@ export default function App() {
                 {GBC_ADDITIONAL_WORKS.map((item) => (
                   <div
                     key={item.title}
-                    className="flex h-full flex-col justify-between rounded-xl border border-sky-200/80 bg-white p-3.5 transition hover:-translate-y-0.5 dark:border-sky-800/50 dark:bg-slate-900/80"
+                    className="flex h-full flex-col justify-between rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3.5 transition hover:-translate-y-0.5 hover:border-zinc-300 dark:border-white/[0.06] dark:bg-white/[0.02] dark:hover:border-white/15"
                   >
-                    <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    <p className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
                       {item.title}
                     </p>
-                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{item.detail}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                      {item.detail}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -836,18 +847,18 @@ export default function App() {
         </div>
 
         {/* YouTube Devlogs & Gameplay Videos Section */}
-        <section id="videos" className="scroll-mt-20 border-t border-slate-200 py-14 dark:border-white/10 sm:py-16">
+        <section id="videos" className="scroll-mt-20 border-t border-zinc-200/80 py-16 dark:border-white/[0.08] sm:py-20">
           <Reveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-rose-700 uppercase dark:text-[#EC1D7B]">
-                  <PlayCircle className="h-3.5 w-3.5" />
-                  Ludonode Studios · YouTube
+                <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                  <PlayCircle className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
+                  02 // Ludonode Studios · YouTube
                 </span>
-                <h2 className="mt-2 font-serif text-3xl font-semibold text-slate-900 sm:text-4xl dark:text-[#F6CF3B]">
+                <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl dark:text-white">
                   Devlogs &amp; Gameplay Videos
                 </h2>
-                <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base dark:text-slate-300">
+                <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">
                   Unreal Engine 5.8 C++ gameplay demos, AI StateTree &amp; pathfinding breakdowns,
                   and Unity 2D/6 devlogs from my YouTube channel.
                 </p>
@@ -856,24 +867,24 @@ export default function App() {
                 href={YOUTUBE_CHANNEL_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-rose-600 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-rose-700 dark:bg-[#EC1D7B] dark:hover:bg-[#f43f91]"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-medium text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
               >
-                <PlayCircle className="h-4 w-4" />
+                <PlayCircle className="h-3.5 w-3.5" />
                 Visit YouTube Channel
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
           </Reveal>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {YOUTUBE_VIDEOS.map((video) => {
               const theme = PASTEL_THEME[video.theme];
               return (
                 <article
                   key={video.id}
-                  className={`flex flex-col justify-between overflow-hidden rounded-xl border ${theme.border} ${theme.surface} transition duration-300 hover:-translate-y-1 hover:shadow-lg`}
+                  className={`group flex flex-col justify-between overflow-hidden rounded-2xl border ${theme.border} ${theme.surface} transition duration-300 hover:-translate-y-1`}
                 >
-                  <div className="aspect-video w-full bg-slate-950">
+                  <div className="aspect-video w-full bg-zinc-950">
                     <iframe
                       className="h-full w-full"
                       src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0`}
@@ -884,15 +895,15 @@ export default function App() {
                       allowFullScreen
                     />
                   </div>
-                  <div className="flex flex-1 flex-col justify-between p-4">
+                  <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${theme.badge}`}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${theme.badge}`}
                       >
                         <span className={`h-1.5 w-1.5 rounded-full ${theme.dot}`} />
                         {video.tag}
                       </span>
-                      <h3 className="mt-2.5 line-clamp-2 font-serif text-base font-semibold leading-snug text-slate-900 dark:text-slate-100">
+                      <h3 className="mt-3 line-clamp-2 font-display text-base font-semibold leading-snug text-zinc-950 dark:text-zinc-100">
                         {video.title}
                       </h3>
                     </div>
@@ -900,10 +911,10 @@ export default function App() {
                       href={`https://www.youtube.com/watch?v=${video.id}`}
                       target="_blank"
                       rel="noreferrer"
-                      className={`mt-3 inline-flex items-center gap-1 text-xs font-semibold ${theme.accentText}`}
+                      className={`mt-3.5 inline-flex items-center gap-1 text-xs font-medium ${theme.accentText}`}
                     >
                       Watch on YouTube
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </a>
                   </div>
                 </article>
@@ -913,18 +924,18 @@ export default function App() {
         </section>
 
         {/* Game Dev Medium Articles Section */}
-        <section id="articles" className="scroll-mt-20 border-t border-slate-200 py-14 dark:border-white/10 sm:py-16">
+        <section id="articles" className="scroll-mt-20 border-t border-zinc-200/80 py-16 dark:border-white/[0.08] sm:py-20">
           <Reveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-emerald-700 uppercase dark:text-[#2EF2A8]">
-                  <BookOpen className="h-3.5 w-3.5" />
-                  Ludonode Studios · Medium
+                <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                  <BookOpen className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                  03 // Ludonode Studios · Medium
                 </span>
-                <h2 className="mt-2 font-serif text-3xl font-semibold text-slate-900 sm:text-4xl dark:text-[#F6CF3B]">
+                <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl dark:text-white">
                   Game Dev Articles &amp; Technical Breakdowns
                 </h2>
-                <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base dark:text-slate-300">
+                <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">
                   Deep-dive essays on DirectX 12 scene architecture, emergent gameplay systems,
                   physics-driven character weight, and level design published on Medium.
                 </p>
@@ -933,9 +944,9 @@ export default function App() {
                 href="https://medium.com/@ludonodestudios"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold text-slate-800 transition hover:bg-slate-100 dark:border-white/15 dark:bg-[#121216] dark:text-slate-200 dark:hover:bg-white/10"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-zinc-200 bg-white px-5 py-2.5 text-xs font-medium text-zinc-900 transition hover:border-zinc-400 hover:bg-zinc-50 dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-100 dark:hover:border-white/30"
               >
-                <BookOpen className="h-4 w-4" />
+                <BookOpen className="h-3.5 w-3.5" />
                 Follow on Medium
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
@@ -952,32 +963,32 @@ export default function App() {
                     href={article.url}
                     target="_blank"
                     rel="noreferrer"
-                    className={`group flex h-full flex-col justify-between rounded-xl border ${theme.border} ${theme.surface} p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg`}
+                    className={`group flex h-full flex-col justify-between rounded-2xl border ${theme.border} ${theme.surface} p-6 transition duration-300 hover:-translate-y-1`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <span
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold ${theme.badge}`}
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${theme.badge}`}
                         >
-                          <BookOpen className="h-3 w-3" />
+                          <span className={`h-1.5 w-1.5 rounded-full ${theme.dot}`} />
                           {article.kind}
                         </span>
-                        <span className="font-mono text-[10px] font-medium text-slate-500 uppercase dark:text-slate-400">
+                        <span className="font-mono text-[10px] font-medium text-zinc-400 uppercase dark:text-zinc-500">
                           Medium
                         </span>
                       </div>
-                      <h3 className="mt-4 font-serif text-lg font-semibold leading-snug text-slate-900 group-hover:text-amber-700 dark:text-slate-100 dark:group-hover:text-[#F6CF3B]">
+                      <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-zinc-950 transition-colors group-hover:text-blue-600 dark:text-zinc-100 dark:group-hover:text-blue-400">
                         {article.title}
                       </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                      <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                         {article.summary}
                       </p>
                     </div>
                     <span
-                      className={`mt-4 inline-flex items-center gap-1 text-xs font-semibold ${theme.accentText}`}
+                      className={`mt-5 inline-flex items-center gap-1 text-xs font-medium ${theme.accentText}`}
                     >
                       Read Full Article
-                      <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
                   </a>
                 </ScrollScrub3D>
@@ -987,80 +998,80 @@ export default function App() {
         </section>
 
         {/* Character Design Section */}
-        <section id="characters" className="scroll-mt-20 border-t border-slate-200 py-14 dark:border-white/10 sm:py-16">
+        <section id="characters" className="scroll-mt-20 border-t border-zinc-200/80 py-16 dark:border-white/[0.08] sm:py-20">
           <Reveal>
             <div className="flex flex-col gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-violet-700 uppercase dark:text-violet-300">
-                <Users className="h-3.5 w-3.5" />
-                Character Design
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                <Users className="h-3.5 w-3.5 text-violet-600 dark:text-violet-400" />
+                04 // Character Design
               </span>
-              <h2 className="font-serif text-3xl font-semibold text-slate-900 sm:text-4xl dark:text-slate-100">
+              <h2 className="mt-1 font-display text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl dark:text-white">
                 Original Character Profiles
               </h2>
-              <p className="max-w-2xl text-sm text-slate-600 sm:text-base dark:text-slate-300">
+              <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">
                 Five complete character concepts built with personality profiles, narrative
                 archetypes, and dramatic motivations.
               </p>
             </div>
           </Reveal>
 
-          <ScrollParallax offsetY={30} scaleFrom={0.94} tiltDeg={4.5}>
+          <ScrollParallax offsetY={24} scaleFrom={0.96} tiltDeg={3}>
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {CHARACTERS.map((char, idx) => {
-              const theme = PASTEL_THEME[char.theme];
-              const origin = idx % 3 === 0 ? 'left' : idx % 3 === 2 ? 'right' : 'center';
-              return (
-                <ScrollScrub3D key={char.id} origin={origin} className="h-full">
-                  <article
-                    onClick={() => setSelectedCharacter(char)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setSelectedCharacter(char);
-                      }
-                    }}
-                    tabIndex={0}
-                    role="button"
-                    className={`group flex h-full cursor-pointer flex-col justify-between rounded-xl border ${theme.border} ${theme.surface} p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-amber-500`}
-                  >
-                    <div>
-                      <span
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold ${theme.badge}`}
-                      >
-                        <Sparkles className="h-3 w-3" />
-                        {char.archetype}
-                      </span>
-                      <h3 className="mt-4 font-serif text-xl font-semibold text-slate-900 group-hover:text-amber-700 dark:text-slate-100 dark:group-hover:text-[#F6CF3B]">
-                        {char.name}
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                        {char.summary}
-                      </p>
-                    </div>
-                    <span
-                      className={`mt-4 inline-flex items-center gap-1 text-xs font-semibold ${theme.accentText}`}
+              {CHARACTERS.map((char, idx) => {
+                const theme = PASTEL_THEME[char.theme];
+                const origin = idx % 3 === 0 ? 'left' : idx % 3 === 2 ? 'right' : 'center';
+                return (
+                  <ScrollScrub3D key={char.id} origin={origin} className="h-full">
+                    <article
+                      onClick={() => setSelectedCharacter(char)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setSelectedCharacter(char);
+                        }
+                      }}
+                      tabIndex={0}
+                      role="button"
+                      className={`group flex h-full cursor-pointer flex-col justify-between rounded-2xl border ${theme.border} ${theme.surface} p-6 transition duration-300 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-blue-600`}
                     >
-                      View character profile
-                      <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </article>
-                </ScrollScrub3D>
-              );
-            })}
-          </div>
+                      <div>
+                        <span
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${theme.badge}`}
+                        >
+                          <span className={`h-1.5 w-1.5 rounded-full ${theme.dot}`} />
+                          {char.archetype}
+                        </span>
+                        <h3 className="mt-4 font-display text-xl font-semibold text-zinc-950 transition-colors group-hover:text-blue-600 dark:text-zinc-100 dark:group-hover:text-blue-400">
+                          {char.name}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                          {char.summary}
+                        </p>
+                      </div>
+                      <span
+                        className={`mt-5 inline-flex items-center gap-1 text-xs font-medium ${theme.accentText}`}
+                      >
+                        View character profile
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </article>
+                  </ScrollScrub3D>
+                );
+              })}
+            </div>
           </ScrollParallax>
         </section>
 
         {/* Writing & Blog Section */}
-        <section id="writing" className="scroll-mt-20 border-t border-slate-200 py-14 dark:border-white/10 sm:py-16">
+        <section id="writing" className="scroll-mt-20 border-t border-zinc-200/80 py-16 dark:border-white/[0.08] sm:py-20">
           <Reveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-teal-700 uppercase dark:text-teal-300">
-                  <Feather className="h-3.5 w-3.5" />
-                  Short Stories &amp; Essays
+                <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                  <Feather className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+                  05 // Short Stories &amp; Essays
                 </span>
-                <h2 className="mt-2 font-serif text-3xl font-semibold text-slate-900 sm:text-4xl dark:text-slate-100">
+                <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl dark:text-white">
                   Fiction &amp; Game Design Writing
                 </h2>
               </div>
@@ -1069,7 +1080,7 @@ export default function App() {
                   href="https://medium.com/@ludonodestudios"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-medium text-zinc-800 transition hover:border-zinc-400 dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-200 dark:hover:border-white/30"
                 >
                   Medium
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -1078,7 +1089,7 @@ export default function App() {
                   href="https://www.wattpad.com/user/ludonodestudios"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-medium text-zinc-800 transition hover:border-zinc-400 dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-200 dark:hover:border-white/30"
                 >
                   Wattpad
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -1088,19 +1099,19 @@ export default function App() {
           </Reveal>
 
           {/* On-Page Interactive Yarn Spinner Dialogue Showcase */}
-          <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-white/10 dark:bg-[#121216] dark:shadow-none">
+          <div className="mt-8 rounded-2xl border border-zinc-200/90 bg-white/90 p-5 dark:border-white/[0.08] dark:bg-[#111114]/90">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-semibold tracking-wider text-orange-700 uppercase dark:text-[#FF8A3D]">
+              <span className="font-mono text-[11px] font-medium tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
                 Interactive Branching Dialogue Showcase
               </span>
               <div className="flex gap-1.5">
                 <button
                   type="button"
                   onClick={() => setDialogueSampleId('carpe-dino')}
-                  className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                  className={`rounded-full px-3 py-1 font-mono text-[11px] font-medium transition ${
                     dialogueSampleId === 'carpe-dino'
-                      ? 'bg-slate-900 text-white dark:bg-[#F6CF3B] dark:text-slate-950'
-                      : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10'
+                      ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
+                      : 'border border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:bg-white/[0.08]'
                   }`}
                 >
                   Carpe Dino
@@ -1108,10 +1119,10 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setDialogueSampleId('red-tide')}
-                  className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                  className={`rounded-full px-3 py-1 font-mono text-[11px] font-medium transition ${
                     dialogueSampleId === 'red-tide'
-                      ? 'bg-slate-900 text-white dark:bg-[#F6CF3B] dark:text-slate-950'
-                      : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10'
+                      ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
+                      : 'border border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:bg-white/[0.08]'
                   }`}
                 >
                   Red Tide
@@ -1131,32 +1142,32 @@ export default function App() {
                     href={item.url}
                     target="_blank"
                     rel="noreferrer"
-                    className={`group flex h-full flex-col justify-between rounded-xl border ${theme.border} ${theme.surface} p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg`}
+                    className={`group flex h-full flex-col justify-between rounded-2xl border ${theme.border} ${theme.surface} p-6 transition duration-300 hover:-translate-y-1`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <span
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold ${theme.badge}`}
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${theme.badge}`}
                         >
-                          <BookOpen className="h-3 w-3" />
+                          <span className={`h-1.5 w-1.5 rounded-full ${theme.dot}`} />
                           {item.kind}
                         </span>
-                        <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                        <span className="font-mono text-[10px] font-medium text-zinc-400 uppercase dark:text-zinc-500">
                           {item.platform}
                         </span>
                       </div>
-                      <h3 className="mt-4 font-serif text-lg font-semibold leading-snug text-slate-900 dark:text-slate-100">
+                      <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-zinc-950 transition-colors group-hover:text-blue-600 dark:text-zinc-100 dark:group-hover:text-blue-400">
                         {item.title}
                       </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                      <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                         {item.summary}
                       </p>
                     </div>
                     <span
-                      className={`mt-4 inline-flex items-center gap-1 text-xs font-semibold ${theme.accentText}`}
+                      className={`mt-5 inline-flex items-center gap-1 text-xs font-medium ${theme.accentText}`}
                     >
                       Read on {item.platform}
-                      <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
                   </a>
                 </ScrollScrub3D>
@@ -1166,105 +1177,105 @@ export default function App() {
         </section>
 
         {/* Business & Resume Section */}
-        <section id="resume" className="scroll-mt-20 border-t border-slate-200 py-14 dark:border-white/10 sm:py-16">
-          <div className="grid gap-8 lg:grid-cols-12">
+        <section id="resume" className="scroll-mt-20 border-t border-zinc-200/80 py-16 dark:border-white/[0.08] sm:py-20">
+          <div className="grid gap-10 lg:grid-cols-12">
             {/* Studio Card */}
             <div className="lg:col-span-5">
-              <ScrollParallax offsetY={26} offsetX={-12} scaleFrom={0.94} tiltDeg={4} yawDeg={-3}>
-              <div className="rounded-2xl border border-orange-200 bg-white p-7 shadow-xs dark:border-[#FF8A3D]/35 dark:bg-[#121216] dark:shadow-none">
-                <div className="flex items-center gap-4">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-violet-200 bg-violet-50 text-violet-600 dark:border-violet-700 dark:bg-slate-900 dark:text-violet-300">
-                    <Sparkles className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-semibold tracking-wider text-violet-700 uppercase dark:text-violet-300">
-                      {STUDIO.brand}
-                    </span>
-                    <h2 className="font-serif text-2xl font-semibold text-slate-900 dark:text-slate-100">
-                      {STUDIO.name}
-                    </h2>
-                  </div>
-                </div>
-
-                <p className="mt-3 text-xs font-medium text-slate-500 dark:text-slate-400">
-                  {STUDIO.established}
-                </p>
-                <p className="mt-3 text-sm font-medium italic text-violet-700 dark:text-violet-200">
-                  “{STUDIO.motto}”
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                  {STUDIO.mission}
-                </p>
-
-                <div className="mt-5 space-y-2">
-                  <h3 className="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-                    Studio Services
-                  </h3>
-                  {STUDIO.services.map((service) => (
-                    <div
-                      key={service}
-                      className="flex items-center gap-2.5 rounded-xl border border-violet-200/80 bg-violet-50/50 px-3.5 py-2 text-xs font-medium text-slate-800 dark:border-violet-800/50 dark:bg-slate-900/85 dark:text-slate-200"
-                    >
-                      <Compass className="h-3.5 w-3.5 shrink-0 text-violet-600 dark:text-violet-300" />
-                      {service}
+              <ScrollParallax offsetY={20} offsetX={-8} scaleFrom={0.96} tiltDeg={2.5} yawDeg={-2}>
+                <div className="rounded-2xl border border-zinc-200/90 bg-white/90 p-7 dark:border-white/[0.08] dark:bg-[#111114]/90">
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-900 dark:border-white/10 dark:bg-white/[0.04] dark:text-white">
+                      <Sparkles className="h-5 w-5" />
                     </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Education */}
-              <div className="mt-6 rounded-2xl border border-sky-200/80 bg-sky-50/75 p-6 dark:border-sky-800/60 dark:bg-sky-950/35">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-200 bg-white text-sky-600 dark:border-sky-700 dark:bg-slate-900 dark:text-sky-300">
-                    <GraduationCap className="h-5 w-5" />
+                    <div>
+                      <span className="font-mono text-[10px] font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                        {STUDIO.brand}
+                      </span>
+                      <h2 className="font-display text-2xl font-semibold text-zinc-950 dark:text-white">
+                        {STUDIO.name}
+                      </h2>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-serif text-lg font-semibold text-slate-900 dark:text-slate-100">
-                      Education
+
+                  <p className="mt-3 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                    {STUDIO.established}
+                  </p>
+                  <p className="mt-3 border-l-2 border-zinc-300 pl-3 text-sm italic text-zinc-700 dark:border-white/20 dark:text-zinc-300">
+                    “{STUDIO.motto}”
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    {STUDIO.mission}
+                  </p>
+
+                  <div className="mt-6 space-y-2">
+                    <h3 className="font-mono text-[10px] font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                      Studio Services
                     </h3>
-                    <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
-                      Academic Credentials &amp; Training
-                    </p>
+                    {STUDIO.services.map((service) => (
+                      <div
+                        key={service}
+                        className="flex items-center gap-2.5 rounded-xl border border-zinc-200/80 bg-zinc-50/70 px-3.5 py-2.5 text-xs font-medium text-zinc-800 dark:border-white/[0.06] dark:bg-white/[0.02] dark:text-zinc-200"
+                      >
+                        <Compass className="h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-blue-400" />
+                        {service}
+                      </div>
+                    ))}
                   </div>
                 </div>
-                <div className="mt-4 space-y-3">
-                  {EDUCATION.map((edu) => (
-                    <div
-                      key={`${edu.school}-${edu.degree}`}
-                      className="rounded-2xl border border-sky-200/80 bg-white p-3.5 dark:border-sky-800/50 dark:bg-slate-900/85"
-                    >
-                      <div className="flex flex-wrap items-baseline justify-between gap-1">
-                        <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                          {edu.degree}
-                        </p>
-                        <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                          {edu.period}
-                        </span>
-                      </div>
-                      <p className="mt-0.5 text-[11px] font-medium text-sky-700 dark:text-sky-300">
-                        {edu.school}
-                      </p>
-                      <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-300">
-                        {edu.detail}
+
+                {/* Education */}
+                <div className="mt-6 rounded-2xl border border-zinc-200/90 bg-white/90 p-6 dark:border-white/[0.08] dark:bg-[#111114]/90">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-800 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-200">
+                      <GraduationCap className="h-4 w-4" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-lg font-semibold text-zinc-950 dark:text-white">
+                        Education
+                      </h3>
+                      <p className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                        Academic Credentials &amp; Training
                       </p>
                     </div>
-                  ))}
+                  </div>
+                  <div className="mt-4 space-y-3">
+                    {EDUCATION.map((edu) => (
+                      <div
+                        key={`${edu.school}-${edu.degree}`}
+                        className="rounded-xl border border-zinc-200/80 bg-zinc-50/60 p-3.5 dark:border-white/[0.06] dark:bg-white/[0.02]"
+                      >
+                        <div className="flex flex-wrap items-baseline justify-between gap-1">
+                          <p className="text-xs font-semibold text-zinc-950 dark:text-zinc-100">
+                            {edu.degree}
+                          </p>
+                          <span className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
+                            {edu.period}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-[11px] font-medium text-blue-600 dark:text-blue-400">
+                          {edu.school}
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                          {edu.detail}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
               </ScrollParallax>
 
               {/* Languages & Certifications */}
-              <div className="mt-6 rounded-2xl border border-emerald-200 bg-white p-6 shadow-xs dark:border-[#2EF2A8]/30 dark:bg-[#121216] dark:shadow-none">
-                <h3 className="text-xs font-semibold tracking-wider text-emerald-700 uppercase dark:text-[#2EF2A8]">
+              <div className="mt-6 rounded-2xl border border-zinc-200/90 bg-white/90 p-6 dark:border-white/[0.08] dark:bg-[#111114]/90">
+                <h3 className="font-mono text-[10px] font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
                   Languages
                 </h3>
-                <div className="mt-2.5 flex flex-wrap gap-2">
+                <div className="mt-3 flex flex-wrap gap-2">
                   {LANGUAGES.map((lang) => (
                     <span
                       key={lang.name}
-                      className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-slate-800 dark:border-[#2EF2A8]/30 dark:bg-[#16161B] dark:text-slate-200"
+                      className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-700 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300"
                     >
-                      <span className="font-semibold text-slate-950 dark:text-white">
+                      <span className="font-semibold text-zinc-950 dark:text-white">
                         {lang.name}
                       </span>{' '}
                       · {lang.proficiency}
@@ -1272,19 +1283,19 @@ export default function App() {
                   ))}
                 </div>
 
-                <h3 className="mt-5 text-xs font-semibold tracking-wider text-emerald-700 uppercase dark:text-[#2EF2A8]">
+                <h3 className="mt-6 font-mono text-[10px] font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
                   Licenses &amp; Certifications
                 </h3>
-                <ul className="mt-2.5 space-y-1.5">
+                <ul className="mt-3 space-y-2">
                   {CERTIFICATIONS.map((cert) => (
                     <li
                       key={cert.title}
-                      className="flex items-baseline justify-between gap-2 text-xs text-slate-700 dark:text-slate-300"
+                      className="flex items-baseline justify-between gap-2 text-xs text-zinc-600 dark:text-zinc-400"
                     >
-                      <span className="font-medium text-slate-900 dark:text-slate-100">
+                      <span className="font-medium text-zinc-950 dark:text-zinc-200">
                         {cert.title}
                       </span>
-                      <span className="shrink-0 text-[11px] text-slate-500 dark:text-slate-400">
+                      <span className="shrink-0 font-mono text-[10px] text-zinc-500 dark:text-zinc-500">
                         {cert.issuer}
                         {cert.date ? ` · ${cert.date}` : ''}
                       </span>
@@ -1297,12 +1308,12 @@ export default function App() {
             {/* Experience & Skills */}
             <div className="lg:col-span-7">
               <div className="flex items-center gap-2">
-                <Briefcase className="h-4 w-4 text-emerald-700 dark:text-emerald-300" />
-                <span className="text-xs font-semibold tracking-wider text-emerald-700 uppercase dark:text-emerald-300">
-                  Experience &amp; Skills
+                <Briefcase className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                <span className="font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                  06 // Experience &amp; Skills
                 </span>
               </div>
-              <h2 className="mt-2 font-serif text-3xl font-semibold text-slate-900 dark:text-slate-100">
+              <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white sm:text-4xl">
                 Career Timeline
               </h2>
 
@@ -1312,20 +1323,22 @@ export default function App() {
                   return (
                     <div
                       key={`${exp.organization}-${exp.period}`}
-                      className={`rounded-2xl border ${theme.border} ${theme.surface} p-5`}
+                      className={`rounded-2xl border ${theme.border} ${theme.surface} p-5 transition`}
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h3 className="font-serif text-lg font-semibold text-slate-900 dark:text-slate-100">
+                        <h3 className="font-display text-lg font-semibold text-zinc-950 dark:text-white">
                           {exp.role}
                         </h3>
-                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                        <span className="font-mono text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
                           {exp.period}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-xs font-semibold text-slate-600 dark:text-slate-400">
+                      <p className="mt-0.5 font-mono text-xs text-zinc-500 dark:text-zinc-400">
                         {exp.organization} · {exp.location}
                       </p>
-                      <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">{exp.highlights}</p>
+                      <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                        {exp.highlights}
+                      </p>
                     </div>
                   );
                 })}
@@ -1338,16 +1351,16 @@ export default function App() {
                   return (
                     <div
                       key={group.group}
-                      className={`rounded-2xl border ${theme.border} bg-white p-4 shadow-xs dark:bg-slate-900/80 dark:shadow-none`}
+                      className={`rounded-2xl border ${theme.border} ${theme.surface} p-4`}
                     >
-                      <h3 className="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+                      <h3 className="font-mono text-[10px] font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
                         {group.group}
                       </h3>
                       <div className="mt-3 flex flex-wrap gap-1.5">
                         {group.items.map((skill) => (
                           <span
                             key={skill}
-                            className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium ${theme.badge}`}
+                            className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-medium ${theme.badge}`}
                           >
                             {skill}
                           </span>
@@ -1362,17 +1375,17 @@ export default function App() {
         </section>
 
         {/* Contact Section */}
-        <section id="contact" className="scroll-mt-20 border-t border-slate-200 py-14 dark:border-white/10 sm:py-16">
-          <div className="rounded-2xl border border-rose-200 bg-gradient-to-br from-rose-50/80 via-white to-sky-50/70 p-8 shadow-xs dark:border-[#EC1D7B]/30 dark:from-[#18121A] dark:via-[#121216] dark:to-[#12161B] dark:shadow-none sm:p-10">
-            <div className="grid gap-8 md:grid-cols-2 md:items-center">
+        <section id="contact" className="scroll-mt-20 border-t border-zinc-200/80 py-16 dark:border-white/[0.08] sm:py-20">
+          <div className="rounded-2xl border border-zinc-200/90 bg-white/90 p-8 dark:border-white/[0.08] dark:bg-[#111114]/90 sm:p-12">
+            <div className="grid gap-10 md:grid-cols-2 md:items-center">
               <div>
-                <span className="text-xs font-semibold tracking-wider text-rose-700 uppercase dark:text-[#EC1D7B]">
-                  Contact
+                <span className="font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                  07 // Contact
                 </span>
-                <h2 className="mt-2 font-serif text-3xl font-semibold text-amber-800 dark:text-[#F6CF3B]">
+                <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white sm:text-4xl">
                   Let&apos;s build a world together
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
                   Available for Narrative Design, Game &amp; Puzzle Design, Screenwriting, and
                   French/English Localization collaborations.
                 </p>
@@ -1382,15 +1395,15 @@ export default function App() {
                 {PROFILE.emails.map((email) => (
                   <div
                     key={email.address}
-                    className="flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-900 dark:border-white/15 dark:bg-[#16161B] dark:text-slate-100"
+                    className="flex items-center justify-between gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50/70 px-4 py-3 text-sm font-medium text-zinc-900 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-100"
                   >
                     <a
                       href={`mailto:${email.address}`}
-                      className="flex min-w-0 items-center gap-2.5 truncate transition hover:text-rose-700 dark:hover:text-rose-300"
+                      className="flex min-w-0 items-center gap-2.5 truncate transition hover:text-blue-600 dark:hover:text-blue-400"
                     >
-                      <Mail className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
+                      <Mail className="h-4 w-4 shrink-0 text-zinc-500 dark:text-zinc-400" />
                       <span className="truncate">
-                        <span className="mr-2 text-xs font-semibold text-slate-500 uppercase dark:text-slate-400">
+                        <span className="mr-2 font-mono text-[10px] font-semibold text-zinc-500 uppercase dark:text-zinc-400">
                           {email.label}
                         </span>
                         {email.address}
@@ -1400,7 +1413,7 @@ export default function App() {
                       type="button"
                       onClick={() => copyEmail(email.address)}
                       aria-label={`Copy ${email.address}`}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-zinc-200 bg-white px-2.5 py-1 font-mono text-[10px] font-medium text-zinc-700 transition hover:bg-zinc-100 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
                     >
                       {copiedEmail === email.address ? (
                         <>
@@ -1419,13 +1432,13 @@ export default function App() {
 
                 <a
                   href={`tel:${PROFILE.phone.replace(/[^0-9+]/g, '')}`}
-                  className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-900 transition hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-200"
+                  className="flex items-center justify-between rounded-xl border border-zinc-200/80 bg-zinc-50/70 px-4 py-3 text-sm font-medium text-zinc-900 transition hover:border-zinc-300 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-200 dark:hover:border-white/20"
                 >
                   <span className="flex items-center gap-2.5">
-                    <Phone className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                    <Phone className="h-4 w-4 text-zinc-500 dark:text-zinc-400" />
                     {PROFILE.phone}
                   </span>
-                  <span className="text-xs text-slate-500 dark:text-slate-400">Toronto, ON</span>
+                  <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">Toronto, ON</span>
                 </a>
               </div>
             </div>
@@ -1435,19 +1448,19 @@ export default function App() {
       )}
 
       {/* Footer */}
-      <footer className="border-t border-slate-300/80 bg-[#E2DDD1] py-8 dark:border-slate-800/80 dark:bg-slate-950/60">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-600 sm:flex-row sm:px-6 dark:text-slate-400">
+      <footer className="border-t border-zinc-200/80 bg-[#FAFAFA] py-8 dark:border-white/[0.08] dark:bg-[#09090B]">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 font-mono text-[11px] text-zinc-500 sm:flex-row sm:px-6 dark:text-zinc-400">
           <p>
             © {new Date().getFullYear()} {PROFILE.name} · {STUDIO.name}
           </p>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-5">
             {PROFILE.socials.map((social) => (
               <a
                 key={social.name}
                 href={social.url}
                 target="_blank"
                 rel="noreferrer"
-                className="transition hover:text-slate-950 dark:hover:text-white"
+                className="transition hover:text-zinc-950 dark:hover:text-white"
               >
                 {social.name}
               </a>
@@ -1461,7 +1474,7 @@ export default function App() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Back to top"
-          className="fixed right-5 bottom-5 z-30 rounded-full border border-slate-200 bg-white p-3 text-slate-700 shadow-md backdrop-blur-xs transition hover:-translate-y-0.5 hover:bg-slate-900 hover:text-white dark:border-slate-700 dark:bg-slate-900/95 dark:text-slate-200 dark:hover:bg-white/10 dark:hover:text-white"
+          className="fixed right-5 bottom-5 z-30 rounded-full border border-zinc-200 bg-white/90 p-3 text-zinc-700 shadow-sm backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-zinc-950 hover:text-white dark:border-white/10 dark:bg-zinc-900/90 dark:text-zinc-200 dark:hover:bg-white dark:hover:text-zinc-950"
         >
           <ArrowUp className="h-4 w-4" />
         </button>
