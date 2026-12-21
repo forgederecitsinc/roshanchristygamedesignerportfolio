@@ -374,45 +374,45 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Multiplayer Tic-Tac-Toe (Client-Server)',
     category: 'GBC School',
     roles: ['Network Programmer', 'Game Designer'],
-    context: 'George Brown College · GAME3110 · Unity 6 & Unity Transport (C#)',
-    platforms: ['PC', 'Online Multiplayer', 'Local 2-Player'],
+    context: 'George Brown College · GAME3110 · Unity 6 (6000.6.0f1) & Unity Transport (C#)',
+    platforms: ['PC', 'macOS (.app)', 'Online Multiplayer', 'Local 2-Player'],
     overview:
-      '3x3 Tic-Tac-Toe featuring a server-authoritative online multiplayer architecture (accounts, matchmaking rooms, quick-chat wheel, and live spectator sync) alongside an offline pass-and-play 2-player mode.',
+      '3x3 Tic-Tac-Toe featuring a server-authoritative online multiplayer architecture (persistent accounts, matchmaking rooms, preset chat wheel, and read-only observer sync) alongside a standalone local 2-player prototype.',
     contributions: [
-      'Server-Authoritative Core (NetworkServer.cs): Owns GameRoom board state (cells 0–8), CurrentTurn, 8-line win/draw checks, and rejects invalid, out-of-turn, occupied-cell, or spectator moves with MOVE_ERROR.',
-      'Auth, Rooms & State Machine (GameStateManager.cs): Connects to 127.0.0.1:9001 via Unity Transport reliableAndInOrderPipeline across 6 states (MainMenu → Login/CreateAccount → RoomLobby → WaitingForOpponent → Playing).',
-      'Spectator Sync & Quick-Chat Wheel: Assigns Host = X, Guest = O, and 3rd+ clients as Observers (SPECTATOR_JOINED live board sync); supports 5 preset CHAT_MSG quick-chats while blocking spectator inputs.',
-      'Offline Local 2-Player Mode: LocalTicTacToeScene (TicTacToeGame.cs & TicTacToeUI.cs) runs same-device pass-and-play with instant RestartButton and BackToMenuButton transitions.',
+      'Server-Authoritative Core (TicTacToeManager.cs): Owns GameRoom board state (cells 0–8), turn ownership, 8-line win/draw checks, and 2-second auto-reset (ResetRoomAfterDelay) while preserving session scores.',
+      'Transport & Auth (NetworkServer.cs / LoginManager.cs): Connects over UDP (127.0.0.1:9001) using ReliableAndInOrder and FireAndForget pipelines; persists accounts in accounts.txt and blocks duplicate active logins.',
+      'Client Flow & Observer Sync (GameLogic.cs): Manages 6 UI states (TitleMenu → CreatingAccount / LoggingIn → GameRoomLobby → WaitingForOpponent → PlayingTicTacToe), live ObserverJoined (13) snapshots, and SendChatMessage (6) presets.',
+      'Local Prototype & Builds: Built standalone LocalTicTacToeScene (TicTacToeGame.cs & TicTacToeUI.cs) and packaged macOS .app builds (serverbuild1.app / clientbuild1.app).',
     ],
     mechanics: [
       {
         heading: '1. Core Game Mechanics',
         points: [
           'Board & Symbols: 3x3 grid indexed 0–8; X always goes first, alternating turns with O.',
-          'Win & Draw Detection: Checks 8 winning lines (3 rows, 3 columns, 2 diagonals) after every move; 9 filled cells with no winner triggers a draw.',
-          'Server-Authoritative Validation: NetworkServer.cs owns board state, active turn, and match status inside GameRoom, rejecting invalid, out-of-turn, occupied-cell, or spectator moves with MOVE_ERROR.',
+          'Win & Draw Detection: Evaluates 8 winning line combinations and full-board draws after every move, incrementing xScore or oScore.',
+          'Server-Authoritative Validation: TicTacToeManager.cs validates room membership, gameActive, cell bounds (0–8), turn ownership, and empty cell state before broadcasting BoardUpdate (6) and GameOver (7).',
         ],
       },
       {
         heading: '2. Multiplayer Gameplay Loop',
         points: [
-          'Connect & Authenticate: Client connects to 127.0.0.1:9001 via Unity Transport (reliableAndInOrderPipeline) and sends CREATE_ACCOUNT or LOGIN; server stores accounts in memory and replies LOGIN_SUCCESS → RoomLobby.',
-          'Room Matchmaking & Roles: Players send JOIN_ROOM|<roomName> (1–24 chars). 1st Player (Host = X) enters WaitingForOpponent (ROOM_WAITING); 2nd Player (Guest = O) triggers GAME_START + ROOM_STARTED → Playing; 3rd+ Players join room.Observers (SPECTATOR_JOINED) synced to live board/turn.',
-          'Turn-Based Match Loop: Active player clicks empty cell 0–8 to send MAKE_MOVE|<cellIndex>; server broadcasts MOVE_MADE (flipping X ↔ O) or GAME_OVER|<X|O|DRAW>|<winningLine>.',
-          'Rematch & Disconnects: Players click RestartButton (RESTART_GAME) to reset with X first (SPECTATOR_RESET for observers). Leaving spectators are removed silently; if Host or Guest leaves, OPPONENT_LEFT returns everyone to RoomLobby.',
+          'Connect & Authenticate: Client connects to 127.0.0.1:9001 via NetworkDriver (UTF-16 comma-separated signifiers) and sends CreateAccount (1) or Login; server validates against accounts.txt and blocks duplicate active sessions.',
+          'Room Matchmaking & Roles: Players send CreateOrJoinRoom (4). 1st Player creates the room as X (JoinedRoomWaiting (9)); 2nd Player joins as O (GameStart (5)); 3rd+ clients join room.observerConnectionIDs with an ObserverJoined (13) snapshot.',
+          'Turn-Based Match Loop: Active player clicks cell 0–8 to send PlayerMove (3); server broadcasts BoardUpdate (6) and GameOver (7), then auto-resets after 2 seconds via GameReset (8) while keeping session scores.',
+          'Leave & Disconnects: LeaveRoom (5) or disconnects notify remaining players and observers via OpponentLeft (10) and clean up the room.',
         ],
       },
       {
-        heading: '3. Preset Chat Wheel & Spectator Mode',
+        heading: '3. Preset Chat Wheel & Observer Mode',
         points: [
-          'Chat Wheel (ChatWheelPanel): Host and Guest send 5 preset messages ("Good luck!", "Nice move!", "Well played!", "Oops!", "Thinking...") via CHAT_MSG|<text>, forwarded to opponent and spectators.',
-          'Spectator Mode: Read-only live board, turn status, chat banner, and resets; board buttons, RestartButton, and ChatWheelButton are disabled, and server blocks spectator MAKE_MOVE, RESTART_GAME, and CHAT_MSG packets.',
+          'Chat Wheel: Players send preset messages via SendChatWheelMessage() (SendChatMessage (6)), sanitized and forwarded by the server as ChatMessage (12) to everyone in the room.',
+          'Observer Mode: Late-joining spectators receive the current turn, xScore, oScore, and all 9 board cells; board buttons are disabled (read-only) while displaying Observing (<Turn>\'s Turn).',
         ],
       },
       {
-        heading: '4. Local 2-Player Mode (Offline)',
+        heading: '4. Local 2-Player Prototype',
         points: [
-          'PlayLocalButton loads LocalTicTacToeScene where TicTacToeGame.cs and TicTacToeUI.cs run pass-and-play on one device (X starts first) with RestartButton and BackToMenuButton to SampleScene.',
+          'LocalTicTacToeScene (TicTacToeGame.cs & TicTacToeUI.cs) verifies 3x3 board state, turn switching, win/draw detection, and restart/menu navigation offline.',
         ],
       },
     ],

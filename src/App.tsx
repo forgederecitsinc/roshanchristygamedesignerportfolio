@@ -44,7 +44,6 @@ import { CharacterModal } from './components/CharacterModal';
 import { ProjectModal } from './components/ProjectModal';
 import { Reveal } from './components/Reveal';
 import { DiagonalParallax, ScrollParallax, ScrollProgressBar, ScrollScrub3D } from './components/ScrollMotion';
-import { DualSenseScrollPointer } from './components/DualSenseScrollPointer';
 import { HeroNavMeshCanvas } from './components/HeroNavMeshCanvas';
 import { Resn3DShowcase } from './components/Resn3DShowcase';
 import { ParticleFieldCanvas } from './components/ParticleFieldCanvas';
@@ -301,7 +300,6 @@ export default function App() {
       {crtMode && <div className="crt-scanlines pointer-events-none fixed inset-0 z-50" aria-hidden="true" />}
       <ScrollProgressBar />
       <MagneticCursor />
-      <DualSenseScrollPointer />
       <GameDevBackdrop />
 
       {/* Floating Pill Navigation */}
