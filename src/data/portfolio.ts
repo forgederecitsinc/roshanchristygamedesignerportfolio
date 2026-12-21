@@ -1177,11 +1177,8 @@ export const SKILLS = [
     items: [
       'C++',
       'C#',
-      'Python',
       'Unreal Engine 5.8',
       'Unity 6',
-      'Data Structures',
-      'Databases',
     ],
   },
   {
