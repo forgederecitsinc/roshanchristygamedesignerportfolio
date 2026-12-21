@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUp,
   ArrowUpRight,
-  BookOpen,
   Briefcase,
   Check,
   Compass,
@@ -39,59 +38,16 @@ import {
   type ProjectItem,
 } from './data/portfolio';
 import { PASTEL_THEME } from './utils/theme';
-import { GameDevBackdrop } from './components/GameDevBackdrop';
 import { CharacterModal } from './components/CharacterModal';
 import { ProjectModal } from './components/ProjectModal';
 import { Reveal } from './components/Reveal';
-import { DiagonalParallax, ScrollParallax, ScrollProgressBar, ScrollScrub3D } from './components/ScrollMotion';
-import { HeroNavMeshCanvas } from './components/HeroNavMeshCanvas';
+import { ScrollProgressBar } from './components/ScrollMotion';
 import { Resn3DShowcase } from './components/Resn3DShowcase';
-import { ParticleFieldCanvas } from './components/ParticleFieldCanvas';
-import { MagneticCursor } from './components/MagneticCursor';
-import { SpatialProjectGallery } from './components/SpatialProjectGallery';
-import { Card3DTilt } from './components/Card3DTilt';
-import { ProfessionalPage } from './pages/ProfessionalPage';
-import { SchoolPage } from './pages/SchoolPage';
 import { AudioAtmosphereDock } from './components/features/AudioAtmosphereDock';
 import { DialoguePlayer } from './components/features/DialoguePlayer';
 import { useGamepadNav } from './hooks/useGamepadNav';
 import { useKonamiCode } from './hooks/useKonamiCode';
-import { TOUR_STOPS, useRecruiterTour } from './hooks/useRecruiterTour';
 import { useTheme } from './hooks/useTheme';
-
-const TECH_TAGS = [
-  'All Tech',
-  'Unreal 5.8 / C++',
-  'Unity 6 / C#',
-  'AI / StateTree',
-  'Networking',
-  'Narrative / Yarn',
-  'Puzzle Design',
-] as const;
-type TechTag = (typeof TECH_TAGS)[number];
-
-const RECRUITER_FLAGSHIP_IDS = new Set(['live-wire', 'trap-rooms', 'grim-of-legacy']);
-
-function projectMatchesTech(p: ProjectItem, tech: TechTag): boolean {
-  if (tech === 'All Tech') return true;
-  const hay = `${p.context} ${p.overview} ${p.contributions.join(' ')} ${p.roles.join(' ')}`.toLowerCase();
-  if (tech === 'Unreal 5.8 / C++') return hay.includes('unreal') || hay.includes('c++');
-  if (tech === 'Unity 6 / C#') return hay.includes('unity') || hay.includes('c#');
-  if (tech === 'AI / StateTree') return hay.includes('statetree') || hay.includes('navmesh') || hay.includes('ai');
-  if (tech === 'Networking') return hay.includes('multiplayer') || hay.includes('server') || hay.includes('tcp');
-  if (tech === 'Narrative / Yarn') return hay.includes('narrative') || hay.includes('yarn') || hay.includes('story');
-  if (tech === 'Puzzle Design') return hay.includes('puzzle') || hay.includes('escape');
-  return true;
-}
-
-type PageRoute = 'home' | 'professional' | 'school';
-
-function getRouteFromHash(): PageRoute {
-  const hash = window.location.hash;
-  if (hash === '#/professional') return 'professional';
-  if (hash === '#/school') return 'school';
-  return 'home';
-}
 
 const PROJECT_FILTERS: Array<'All' | ProjectCategory> = [
   'All',
@@ -104,20 +60,14 @@ const PROJECT_FILTERS: Array<'All' | ProjectCategory> = [
 const NAV_LINKS = [
   { label: 'Projects', href: '#projects' },
   { label: 'Videos', href: '#videos' },
-  { label: 'Articles', href: '#articles' },
-  { label: 'Characters', href: '#characters' },
   { label: 'Writing', href: '#writing' },
-  { label: 'Studio & Resume', href: '#resume' },
+  { label: 'Resume', href: '#resume' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export default function App() {
-  const [route, setRoute] = useState<PageRoute>(() => getRouteFromHash());
   const [activeFilter, setActiveFilter] = useState<'All' | ProjectCategory>('All');
-  const [activeTech, setActiveTech] = useState<TechTag>('All Tech');
-  const [recruiterTour, setRecruiterTour] = useState(false);
   const [showAllProjects, setShowAllProjects] = useState(false);
-  const [projectView, setProjectView] = useState<'spatial' | 'index'>('spatial');
   const [dialogueSampleId, setDialogueSampleId] = useState<'carpe-dino' | 'red-tide'>('carpe-dino');
   const [activeCharId, setActiveCharId] = useState<string>(CHARACTERS[0]?.id ?? '');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -127,23 +77,9 @@ export default function App() {
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
-    const titles: Record<PageRoute, string> = {
-      home: 'Roshan Christy — Game Designer, Game Writer & Puzzle Designer | Ludonode Studios',
-      professional: 'Professional Work — Roshan Christy | Ludonode Studios',
-      school: 'School & Game Jam Projects — Roshan Christy | George Brown Polytechnic',
-    };
-    document.title = titles[route];
-  }, [route]);
-
-  useEffect(() => {
-    const handleHashChange = () => setRoute(getRouteFromHash());
     const handleScroll = () => setShowBackToTop(window.scrollY > 420);
-    window.addEventListener('hashchange', handleHashChange);
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('hashchange', handleHashChange);
-      window.removeEventListener('scroll', handleScroll);
-    };
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const copyEmail = (address: string) => {
@@ -152,38 +88,17 @@ export default function App() {
     setTimeout(() => setCopiedEmail(null), 2000);
   };
 
-  const navigateTo = (nextRoute: PageRoute) => {
-    const hashMap: Record<PageRoute, string> = {
-      home: '#/',
-      professional: '#/professional',
-      school: '#/school',
-    };
-    window.location.hash = hashMap[nextRoute];
-    setRoute(nextRoute);
-    setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const filteredProjects = useMemo(() => {
-    let list = PROJECTS;
-    if (recruiterTour) {
-      return list.filter((p) => RECRUITER_FLAGSHIP_IDS.has(p.id));
-    }
-    if (activeFilter !== 'All') {
-      list = list.filter((p) => p.category === activeFilter);
-    }
-    if (activeTech !== 'All Tech') {
-      list = list.filter((p) => projectMatchesTech(p, activeTech));
-    }
-    return list;
-  }, [activeFilter, activeTech, recruiterTour]);
+    if (activeFilter === 'All') return PROJECTS;
+    return PROJECTS.filter((p) => p.category === activeFilter);
+  }, [activeFilter]);
 
   const visibleProjects = useMemo(() => {
-    if (recruiterTour || activeFilter !== 'All' || activeTech !== 'All Tech' || showAllProjects) {
+    if (activeFilter !== 'All' || showAllProjects) {
       return filteredProjects;
     }
     return filteredProjects.slice(0, 6);
-  }, [recruiterTour, activeFilter, activeTech, showAllProjects, filteredProjects]);
+  }, [activeFilter, showAllProjects, filteredProjects]);
 
   // FLIP (First-Last-Invert-Play) layout transitions for project filtering
   const cardRefs = useRef<Map<string, HTMLElement>>(new Map());
@@ -240,34 +155,15 @@ export default function App() {
   const { isDark, toggleTheme } = useTheme();
   const { crtMode, setCrtMode } = useKonamiCode();
 
-  // Dynamic SEO document title for routes and opened project modals
+  // Dynamic SEO document title for opened project modals
   useEffect(() => {
     if (selectedProject) {
       document.title = `${selectedProject.title} — Roshan Christy | Game Programmer & Designer Toronto`;
-    } else if (route === 'professional') {
-      document.title = 'Professional Work — Roshan Christy | Game Programmer & Designer Toronto';
-    } else if (route === 'school') {
-      document.title = 'GBC Game Programming & Design Projects — Roshan Christy | Toronto';
     } else {
       document.title =
         'Roshan Christy — Game Programmer & Game Designer in Toronto | UE5 C++ & Unity';
     }
-  }, [selectedProject, route]);
-  const stopTour = useCallback(() => setRecruiterTour(false), []);
-  const { secondsLeft, stopIndex, currentStop, progressPct } = useRecruiterTour(
-    recruiterTour,
-    stopTour
-  );
-
-  const toggleTour = () => {
-    if (!recruiterTour) {
-      if (route !== 'home') navigateTo('home');
-      setSelectedProject(null);
-      setMobileMenuOpen(false);
-    }
-    captureCardPositions();
-    setRecruiterTour((prev) => !prev);
-  };
+  }, [selectedProject]);
   const { connectedName, focusedIndex } = useGamepadNav({
     itemCount: visibleProjects.length,
     isModalOpen: Boolean(selectedProject),
@@ -296,21 +192,14 @@ export default function App() {
 
   return (
     <div className={`relative min-h-screen overflow-x-clip text-zinc-950 dark:text-zinc-50 ${crtMode ? 'brightness-95 contrast-110 saturate-125' : ''}`}>
-      <div className="film-grain pointer-events-none fixed inset-0 z-50 opacity-[0.018]" aria-hidden="true" />
       {crtMode && <div className="crt-scanlines pointer-events-none fixed inset-0 z-50" aria-hidden="true" />}
       <ScrollProgressBar />
-      <MagneticCursor />
-      <GameDevBackdrop />
 
       {/* Floating Pill Navigation */}
       <header className="sticky top-3 z-40 mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex items-center justify-between rounded-full border border-zinc-200/80 bg-[#FAFAFA]/80 px-4 py-2.5 shadow-xs backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#111114]/80">
           <a
-            href="#/"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateTo('home');
-            }}
+            href="#top"
             className="group flex items-center gap-2.5 pl-1"
           >
             <div className="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-950 text-white transition-transform duration-300 group-hover:scale-105 dark:bg-white dark:text-zinc-950">
@@ -322,48 +211,16 @@ export default function App() {
           </a>
 
           <nav className="hidden items-center gap-1 md:flex">
-            <div className={`flex items-center gap-1 ${recruiterTour ? 'pointer-events-none opacity-45' : ''}`}>
-              <button
-                type="button"
-                onClick={() => navigateTo('professional')}
-                className={`rounded-full px-3 py-1 text-xs font-medium transition ${
-                  route === 'professional'
-                    ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
-                    : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white'
-                }`}
-              >
-                Professional
-              </button>
-              <button
-                type="button"
-                onClick={() => navigateTo('school')}
-                className={`rounded-full px-3 py-1 text-xs font-medium transition ${
-                  route === 'school'
-                    ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
-                    : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white'
-                }`}
-              >
-                School
-              </button>
-              {route === 'home' ? (
-                NAV_LINKS.slice(0, 5).map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    className="rounded-full px-2.5 py-1 text-xs font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white"
-                  >
-                    {item.label}
-                  </a>
-                ))
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => navigateTo('home')}
-                  className="rounded-full px-2.5 py-1 text-xs font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white"
+            <div className="flex items-center gap-1">
+              {NAV_LINKS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-full px-3 py-1 text-xs font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white"
                 >
-                  Overview
-                </button>
-              )}
+                  {item.label}
+                </a>
+              ))}
             </div>
             <div className="mx-1.5 h-3.5 w-px bg-zinc-200 dark:bg-white/10" aria-hidden="true" />
             <button
@@ -375,24 +232,11 @@ export default function App() {
             >
               {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
-            <button
-              type="button"
-              onClick={toggleTour}
-              className={`rounded-full px-3 py-1 font-mono text-[11px] font-medium transition ${
-                recruiterTour
-                  ? 'bg-blue-600 text-white'
-                  : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white'
-              }`}
-            >
-              {recruiterTour ? `Stop (${secondsLeft}s)` : '30s Tour'}
-            </button>
             <a
               href={`mailto:${PROFILE.emails[0].address}`}
-              className={`ml-1 inline-flex items-center gap-1 rounded-full bg-zinc-950 px-3.5 py-1.5 text-xs font-medium text-white transition duration-200 hover:bg-zinc-800 active:scale-[0.97] dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 ${
-                recruiterTour ? 'pointer-events-none opacity-45' : ''
-              }`}
+              className="ml-1 inline-flex items-center gap-1 rounded-full bg-zinc-950 px-3.5 py-1.5 text-xs font-medium text-white transition duration-200 hover:bg-zinc-800 active:scale-[0.97] dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
             >
-              Contact
+              Email Me
               <ArrowUpRight className="h-3 w-3" />
             </a>
           </nav>
@@ -420,56 +264,23 @@ export default function App() {
         {mobileMenuOpen && (
           <div className="mt-2 rounded-2xl border border-zinc-200/80 bg-[#FAFAFA]/95 p-4 shadow-lg backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#111114]/95 md:hidden">
             <div className="flex flex-col gap-1">
-              <button
-                type="button"
-                onClick={() => navigateTo('home')}
-                className="rounded-xl px-3 py-2 text-left text-sm font-medium text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-white/5"
-              >
-                Overview
-              </button>
-              <button
-                type="button"
-                onClick={() => navigateTo('professional')}
-                className="rounded-xl px-3 py-2 text-left text-sm font-medium text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-white/5"
-              >
-                Professional
-              </button>
-              <button
-                type="button"
-                onClick={() => navigateTo('school')}
-                className="rounded-xl px-3 py-2 text-left text-sm font-medium text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-white/5"
-              >
-                School Projects
-              </button>
-              {route === 'home' &&
-                NAV_LINKS.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="rounded-xl px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-white/5"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-zinc-200/80 pt-3 dark:border-white/[0.08]">
-                <button
-                  type="button"
-                  onClick={toggleTour}
-                  className={`flex-1 rounded-full px-3.5 py-2 font-mono text-xs font-medium transition ${
-                    recruiterTour
-                      ? 'bg-blue-600 text-white'
-                      : 'border border-zinc-200 bg-white text-zinc-800 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-200'
-                  }`}
+              {NAV_LINKS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-xl px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-white/5"
                 >
-                  {recruiterTour ? `Stop (${secondsLeft}s)` : '30s Tour'}
-                </button>
+                  {item.label}
+                </a>
+              ))}
+              <div className="mt-2 border-t border-zinc-200/80 pt-3 dark:border-white/[0.08]">
                 <a
                   href={`mailto:${PROFILE.emails[0].address}`}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2 text-xs font-medium text-white dark:bg-white dark:text-zinc-950"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2 text-xs font-medium text-white dark:bg-white dark:text-zinc-950"
                 >
-                  Contact
+                  Email Me
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
@@ -478,18 +289,12 @@ export default function App() {
         )}
       </header>
 
-      {route === 'professional' ? (
-        <ProfessionalPage onNavigate={navigateTo} onSelectProject={setSelectedProject} />
-      ) : route === 'school' ? (
-        <SchoolPage onNavigate={navigateTo} onSelectProject={setSelectedProject} />
-      ) : (
-        <main
-          id="top"
-          className={`mx-auto max-w-6xl px-4 sm:px-6 ${recruiterTour ? 'pointer-events-none select-none' : ''}`}
-        >
-        {/* Full-Bleed Editorial Hero */}
+      <main
+        id="top"
+        className="mx-auto max-w-6xl px-4 sm:px-6"
+      >
+        {/* Clean Editorial Hero */}
         <section className="relative overflow-hidden pt-16 pb-12 sm:pt-24 sm:pb-16">
-          <HeroNavMeshCanvas />
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="animate-fade-up lg:col-span-7">
               <div className="inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-widest text-zinc-500 uppercase dark:text-zinc-400">
@@ -527,11 +332,8 @@ export default function App() {
 
             <div className="animate-fade-up relative lg:col-span-5" style={{ animationDelay: '120ms' }}>
               <div className="relative flex min-h-[320px] items-center justify-center sm:min-h-[400px]">
-                <ParticleFieldCanvas />
                 <div className="relative z-10 w-full pointer-events-none">
-                  <ScrollParallax offsetY={-16} scaleFrom={0.98} tiltDeg={2}>
-                    <Resn3DShowcase />
-                  </ScrollParallax>
+                  <Resn3DShowcase />
                 </div>
               </div>
             </div>
@@ -596,35 +398,8 @@ export default function App() {
           </div>
         </section>
 
-        {/* Kinetic Velocity Marquee */}
-        <div
-          aria-hidden="true"
-          className="relative -mx-4 overflow-hidden border-y border-zinc-200/80 py-3.5 sm:-mx-6 dark:border-white/[0.08]"
-        >
-          <div className="animate-marquee flex items-center gap-8 font-mono text-[11px] font-medium tracking-[0.22em] text-zinc-400 uppercase dark:text-zinc-500">
-            {[0, 1].map((dup) => (
-              <div key={dup} className="flex shrink-0 items-center gap-8">
-                <span>Unreal Engine 5.8 · C++</span>
-                <span className="text-blue-500">✦</span>
-                <span>Unity 6 · C# · URP</span>
-                <span className="text-blue-500">✦</span>
-                <span>StateTree AI &amp; NavMesh</span>
-                <span className="text-blue-500">✦</span>
-                <span>170K+ Shipped Downloads</span>
-                <span className="text-blue-500">✦</span>
-                <span>Puzzle &amp; Level Architecture</span>
-                <span className="text-blue-500">✦</span>
-                <span>Branching Narrative</span>
-                <span className="text-blue-500">✦</span>
-                <span>Ludonode Studios · Toronto</span>
-                <span className="text-blue-500">✦</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Projects Section: Asymmetric Flagship + Interactive Index List */}
-        <section id="projects" className="scroll-mt-24 py-20 sm:py-24">
+        {/* Projects Section: Clean Filterable Grid + Index List */}
+        <section id="projects" className="scroll-mt-24 border-t border-zinc-200/80 py-20 sm:py-24 dark:border-white/[0.08]">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
@@ -642,7 +417,7 @@ export default function App() {
 
             <div className="flex flex-wrap items-center gap-1.5">
               {PROJECT_FILTERS.map((filter) => {
-                const isActive = !recruiterTour && activeFilter === filter;
+                const isActive = activeFilter === filter;
                 const count =
                   filter === 'All'
                     ? PROJECTS.length
@@ -653,7 +428,6 @@ export default function App() {
                     type="button"
                     onClick={() => {
                       captureCardPositions();
-                      setRecruiterTour(false);
                       setActiveFilter(filter);
                     }}
                     className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium transition duration-200 active:scale-[0.97] ${
@@ -669,156 +443,73 @@ export default function App() {
             </div>
           </div>
 
-          {/* Tech Stack Filter */}
-          {!recruiterTour && (
-            <div className="mt-5 flex flex-wrap items-center gap-1.5 border-b border-zinc-200/80 pb-5 dark:border-white/[0.08]">
-              <span className="mr-2 font-mono text-[10px] font-medium tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
-                Stack:
-              </span>
-              {TECH_TAGS.map((tag) => {
-                const active = activeTech === tag;
-                return (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => {
-                      captureCardPositions();
-                      setActiveTech(tag);
-                    }}
-                    className={`rounded-full px-3 py-1 font-mono text-[10px] font-medium transition ${
-                      active
-                        ? 'bg-blue-600 text-white'
-                        : 'border border-zinc-200/80 text-zinc-600 hover:border-zinc-400 hover:text-zinc-950 dark:border-white/[0.08] dark:text-zinc-400 dark:hover:border-white/25 dark:hover:text-white'
-                    }`}
-                  >
-                    {tag}
-                  </button>
-                );
-              })}
-              <div className="ml-auto flex items-center gap-1 rounded-full border border-zinc-200/80 bg-white/70 p-0.5 dark:border-white/[0.08] dark:bg-white/[0.03]">
-                <button
-                  type="button"
-                  onClick={() => setProjectView('spatial')}
-                  className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium transition ${
-                    projectView === 'spatial'
-                      ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
-                      : 'text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
-                  }`}
-                >
-                  3D Stage
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setProjectView('index')}
-                  className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium transition ${
-                    projectView === 'index'
-                      ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
-                      : 'text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
-                  }`}
-                >
-                  Index
-                </button>
-              </div>
-            </div>
-          )}
-
-          {recruiterTour && (
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-blue-500/30 bg-blue-500/[0.05] px-4 py-4 text-xs text-zinc-800 dark:text-zinc-200">
-              <div>
-                <p className="font-mono text-[11px] font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
-                  30-Second Recruiter Highlights · Flagship 3
-                </p>
-                <p className="mt-1 text-zinc-600 dark:text-zinc-300">
-                  Core Stack: <strong>UE 5.8 (C++ / StateTree)</strong> · <strong>Unity 6 (C# / URP / Netcode)</strong> · <strong>170K+ Shipped Mobile Downloads</strong>.
-                </p>
-              </div>
-              <a
-                href="#resume"
-                className="rounded-full bg-zinc-950 px-4 py-1.5 font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950"
-              >
-                Jump to Resume
-              </a>
-            </div>
-          )}
-
-          {projectView === 'spatial' ? (
-            <SpatialProjectGallery
-              projects={filteredProjects}
-              onSelectProject={setSelectedProject}
-              focusedIndex={focusedIndex}
-            />
-          ) : (
-            <>
-              {/* Flagship Editorial Showcase (First 2 Projects) */}
-              {visibleProjects.length > 0 && (
+          {/* Flagship Editorial Showcase (First 2 Projects) */}
+          {visibleProjects.length > 0 && (
             <div className="mt-10 grid gap-6 lg:grid-cols-2">
               {visibleProjects.slice(0, 2).map((project, idx) => {
                 const theme = PASTEL_THEME[project.theme];
                 return (
-                  <ScrollScrub3D key={project.id} origin={idx === 0 ? 'left' : 'right'} className="h-full">
-                    <Card3DTilt className="h-full">
-                      <article
-                        ref={(el) => {
-                          if (el) cardRefs.current.set(project.id, el);
-                          else cardRefs.current.delete(project.id);
-                        }}
-                        onClick={() => setSelectedProject(project)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            setSelectedProject(project);
-                          }
-                        }}
-                        tabIndex={0}
-                        role="button"
-                        className={`group flex h-full cursor-pointer flex-col justify-between rounded-2xl border ${theme.border} ${theme.surface} p-7 sm:p-9 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-600 ${
-                          focusedIndex === idx ? 'ring-2 ring-blue-600 shadow-lg' : ''
-                        }`}
-                      >
-                        <div>
-                          <div className="flex items-center justify-between">
-                            <span className="font-mono text-xs text-zinc-400 dark:text-zinc-500">
-                              {String(idx + 1).padStart(2, '0')} / FEATURED
-                            </span>
-                            <span
-                              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${theme.badge}`}
-                            >
-                              <span className={`h-1.5 w-1.5 rounded-full ${theme.dot}`} />
-                              {project.category}
-                            </span>
-                          </div>
+                  <article
+                    key={project.id}
+                    ref={(el) => {
+                      if (el) cardRefs.current.set(project.id, el);
+                      else cardRefs.current.delete(project.id);
+                    }}
+                    onClick={() => setSelectedProject(project)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedProject(project);
+                      }
+                    }}
+                    tabIndex={0}
+                    role="button"
+                    className={`group flex h-full cursor-pointer flex-col justify-between rounded-2xl border ${theme.border} ${theme.surface} p-7 sm:p-9 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-600 ${
+                      focusedIndex === idx ? 'ring-2 ring-blue-600 shadow-lg' : ''
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-xs text-zinc-400 dark:text-zinc-500">
+                          {String(idx + 1).padStart(2, '0')} / FEATURED
+                        </span>
+                        <span
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${theme.badge}`}
+                        >
+                          <span className={`h-1.5 w-1.5 rounded-full ${theme.dot}`} />
+                          {project.category}
+                        </span>
+                      </div>
 
-                          <h3 className="mt-6 font-display text-2xl font-semibold tracking-tight text-zinc-950 transition-colors group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400 sm:text-3xl">
-                            {project.title}
-                          </h3>
-                          <p className="mt-1.5 font-mono text-xs text-zinc-500 dark:text-zinc-400">
-                            {project.context}
-                          </p>
-                          <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
-                            {project.overview}
-                          </p>
-                        </div>
+                      <h3 className="mt-6 font-display text-2xl font-semibold tracking-tight text-zinc-950 transition-colors group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400 sm:text-3xl">
+                        {project.title}
+                      </h3>
+                      <p className="mt-1.5 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                        {project.context}
+                      </p>
+                      <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
+                        {project.overview}
+                      </p>
+                    </div>
 
-                        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-200/70 pt-5 dark:border-white/[0.06]">
-                          <div className="flex flex-wrap gap-1.5">
-                            {project.roles.map((role) => (
-                              <span
-                                key={role}
-                                className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400"
-                              >
-                                {role}
-                                <span className="ml-1.5 text-zinc-300 dark:text-zinc-700 last:hidden">·</span>
-                              </span>
-                            ))}
-                          </div>
-                          <span className={`inline-flex items-center gap-1 text-xs font-medium ${theme.accentText}`}>
-                            Explore case
-                            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-200/70 pt-5 dark:border-white/[0.06]">
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.roles.map((role) => (
+                          <span
+                            key={role}
+                            className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400"
+                          >
+                            {role}
+                            <span className="ml-1.5 text-zinc-300 dark:text-zinc-700 last:hidden">·</span>
                           </span>
-                        </div>
-                      </article>
-                    </Card3DTilt>
-                  </ScrollScrub3D>
+                        ))}
+                      </div>
+                      <span className={`inline-flex items-center gap-1 text-xs font-medium ${theme.accentText}`}>
+                        Explore case
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </div>
+                  </article>
                 );
               })}
             </div>
@@ -883,20 +574,18 @@ export default function App() {
             </div>
           )}
 
-              {activeFilter === 'All' && filteredProjects.length > 6 && (
-                <div className="mt-8 flex justify-center">
-                  <button
-                    type="button"
-                    onClick={() => setShowAllProjects((prev) => !prev)}
-                    className="rounded-full border border-zinc-200 bg-white px-6 py-2.5 font-mono text-xs font-medium text-zinc-800 transition hover:border-zinc-400 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-200 dark:hover:border-white/25"
-                  >
-                    {showAllProjects
-                      ? 'Show featured (6)'
-                      : `Show all ${filteredProjects.length} projects`}
-                  </button>
-                </div>
-              )}
-            </>
+          {activeFilter === 'All' && filteredProjects.length > 6 && (
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAllProjects((prev) => !prev)}
+                className="rounded-full border border-zinc-200 bg-white px-6 py-2.5 font-mono text-xs font-medium text-zinc-800 transition hover:border-zinc-400 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-200 dark:hover:border-white/25"
+              >
+                {showAllProjects
+                  ? 'Show featured (6)'
+                  : `Show all ${filteredProjects.length} projects`}
+              </button>
+            </div>
           )}
 
           {/* Additional GBC Works Strip */}
@@ -957,100 +646,41 @@ export default function App() {
             </div>
           </Reveal>
 
-          <DiagonalParallax direction="right">
-            <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {YOUTUBE_VIDEOS.map((video) => (
-                <article key={video.id} className="group">
-                  <div className="aspect-video w-full overflow-hidden rounded-xl border border-zinc-200/80 bg-zinc-950 transition-transform duration-300 group-hover:-translate-y-1 dark:border-white/[0.08]">
-                    <iframe
-                      className="h-full w-full"
-                      src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0`}
-                      title={video.title}
-                      loading="lazy"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      referrerPolicy="strict-origin-when-cross-origin"
-                      allowFullScreen
-                    />
-                  </div>
-                  <div className="mt-3.5 flex items-start justify-between gap-3">
-                    <div>
-                      <span className="font-mono text-[10px] font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
-                        {video.tag}
-                      </span>
-                      <h3 className="mt-1 line-clamp-2 font-display text-base font-semibold leading-snug text-zinc-950 dark:text-zinc-100">
-                        {video.title}
-                      </h3>
-                    </div>
-                    <a
-                      href={`https://www.youtube.com/watch?v=${video.id}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Watch ${video.title} on YouTube`}
-                      className="mt-1 shrink-0 rounded-full border border-zinc-200 p-1.5 text-zinc-500 transition hover:border-zinc-400 hover:text-zinc-950 dark:border-white/10 dark:text-zinc-400 dark:hover:border-white/30 dark:hover:text-white"
-                    >
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </DiagonalParallax>
-        </section>
-
-        {/* Game Dev Medium Articles Section — Sticky Left + Editorial List Right */}
-        <section id="articles" className="scroll-mt-24 border-t border-zinc-200/80 py-20 dark:border-white/[0.08]">
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
-              <Reveal>
-                <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
-                  <BookOpen className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                  03 // Medium
-                </span>
-                <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl dark:text-white">
-                  Technical Articles
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  Deep-dive essays on DirectX 12 scene architecture, emergent gameplay systems,
-                  physics-driven character weight, and level design.
-                </p>
-                <a
-                  href="https://medium.com/@ludonodestudios"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-4 py-2 font-mono text-xs font-medium text-zinc-900 transition hover:border-zinc-400 dark:border-white/15 dark:bg-white/[0.04] dark:text-zinc-100 dark:hover:border-white/30"
-                >
-                  Follow on Medium
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </Reveal>
-            </div>
-
-            <div className="lg:col-span-8 divide-y divide-zinc-200/80 border-t border-zinc-200/80 dark:divide-white/[0.08] dark:border-white/[0.08]">
-              {WRITINGS.filter((w) => w.platform === 'Medium').map((article, idx) => (
-                <a
-                  key={article.id}
-                  href={article.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex flex-col justify-between gap-4 py-6 transition-all duration-300 hover:pl-2 sm:flex-row sm:items-start"
-                >
-                  <div className="max-w-xl">
-                    <div className="flex items-center gap-3 font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
-                      <span>{String(idx + 1).padStart(2, '0')}</span>
-                      <span>·</span>
-                      <span className="uppercase">{article.kind}</span>
-                    </div>
-                    <h3 className="mt-2 font-display text-xl font-semibold leading-snug text-zinc-950 transition-colors group-hover:text-blue-600 dark:text-zinc-100 dark:group-hover:text-blue-400">
-                      {article.title}
+          <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {YOUTUBE_VIDEOS.map((video) => (
+              <article key={video.id} className="group">
+                <div className="aspect-video w-full overflow-hidden rounded-xl border border-zinc-200/80 bg-zinc-950 transition-transform duration-300 group-hover:-translate-y-1 dark:border-white/[0.08]">
+                  <iframe
+                    className="h-full w-full"
+                    src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0`}
+                    title={video.title}
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                </div>
+                <div className="mt-3.5 flex items-start justify-between gap-3">
+                  <div>
+                    <span className="font-mono text-[10px] font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                      {video.tag}
+                    </span>
+                    <h3 className="mt-1 line-clamp-2 font-display text-base font-semibold leading-snug text-zinc-950 dark:text-zinc-100">
+                      {video.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                      {article.summary}
-                    </p>
                   </div>
-                  <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-950 dark:group-hover:text-white" />
-                </a>
-              ))}
-            </div>
+                  <a
+                    href={`https://www.youtube.com/watch?v=${video.id}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Watch ${video.title} on YouTube`}
+                    className="mt-1 shrink-0 rounded-full border border-zinc-200 p-1.5 text-zinc-500 transition hover:border-zinc-400 hover:text-zinc-950 dark:border-white/10 dark:text-zinc-400 dark:hover:border-white/30 dark:hover:text-white"
+                  >
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -1151,13 +781,13 @@ export default function App() {
               <Reveal>
                 <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
                   <Feather className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
-                  05 // Writing
+                  04 // Writing &amp; Articles
                 </span>
                 <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl dark:text-white">
-                  Fiction &amp; Branching Dialogue
+                  Articles, Fiction &amp; Dialogue
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  Short stories, worldbuilding lore, and interactive Yarn Spinner dialogue trees.
+                  Technical game dev essays, short stories, worldbuilding lore, and interactive Yarn Spinner dialogue trees.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-2">
                   <a
@@ -1218,7 +848,7 @@ export default function App() {
               </div>
 
               <div className="divide-y divide-zinc-200/80 border-t border-zinc-200/80 dark:divide-white/[0.08] dark:border-white/[0.08]">
-                {WRITINGS.filter((item) => item.platform !== 'Medium').map((item, idx) => (
+                {WRITINGS.map((item, idx) => (
                   <a
                     key={item.id}
                     href={item.url}
@@ -1473,7 +1103,6 @@ export default function App() {
           </div>
         </section>
       </main>
-      )}
 
       {/* Minimal Footer */}
       <footer className="border-t border-zinc-200/80 py-8 dark:border-white/[0.08]">
@@ -1506,40 +1135,6 @@ export default function App() {
         >
           <ArrowUp className="h-4 w-4" />
         </button>
-      )}
-
-      {recruiterTour && (
-        <div className="fixed bottom-5 left-1/2 z-50 w-[min(92vw,440px)] -translate-x-1/2 rounded-2xl border border-[#0070D1]/50 bg-slate-950/95 p-3.5 text-white shadow-2xl backdrop-blur-md">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <p className="font-mono text-[10px] font-bold tracking-wider text-sky-400 uppercase">
-                Guided Tour · Stop {stopIndex + 1}/{TOUR_STOPS.length}
-              </p>
-              <p className="text-xs font-semibold text-white">{currentStop.label}</p>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-xs text-sky-300">
-                {secondsLeft}s
-              </span>
-              <button
-                type="button"
-                onClick={toggleTour}
-                className="rounded-full bg-[#0070D1] px-3 py-1 text-xs font-semibold text-white hover:bg-[#005BB5]"
-              >
-                Stop Tour
-              </button>
-            </div>
-          </div>
-          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-            <div
-              className="h-full bg-sky-400 transition-all duration-500"
-              style={{ width: `${progressPct}%` }}
-            />
-          </div>
-          <p className="mt-1.5 text-[10px] text-slate-400">
-            Navigation locked during tour · Stops automatically at 0s or click Stop Tour
-          </p>
-        </div>
       )}
 
       <AudioAtmosphereDock />
